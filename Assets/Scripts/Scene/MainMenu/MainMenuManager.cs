@@ -5,7 +5,9 @@ using UnityEngine.SceneManagement;
 public class MainMenuManager : MonoBehaviour
 {
     public ScreenFader screenFader;
-    public string gameSceneName = "GameScene";
+
+    [Tooltip("点击「开始游戏」后加载的场景名（必须在 Build Settings 里）")]
+    public string gameSceneName = "island_map_tex";
 
     public void StartGame()
     {
@@ -14,8 +16,15 @@ public class MainMenuManager : MonoBehaviour
 
     IEnumerator LoadGameScene()
     {
+        if (!Application.CanStreamedLevelBeLoaded(gameSceneName))
+        {
+            Debug.LogError("[MainMenuManager] 场景 '" + gameSceneName + "' 不在 Build Settings 里，无法开始游戏");
+            yield break;
+        }
+
         // 1. 淡出并显示"加载中..."（此时内部会标记 _pendingFadeIn = true）
-        yield return StartCoroutine(screenFader.FadeOutWithLoading());
+        if (screenFader != null)
+            yield return StartCoroutine(screenFader.FadeOutWithLoading());
 
         // 2. 异步加载场景
         AsyncOperation async = SceneManager.LoadSceneAsync(gameSceneName);

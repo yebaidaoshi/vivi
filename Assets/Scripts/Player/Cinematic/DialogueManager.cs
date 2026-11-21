@@ -30,6 +30,10 @@ public class DialogueManager : MonoBehaviour
     public bool enableLive2D = true;
     public List<Live2DActor> live2DActors = new List<Live2DActor>();
 
+    [Header("逐句回调（运行时绑定，不需要在面板里填）")]
+    [Tooltip("每显示新的一句时回调（当前句, 行索引从 0 开始）。CG 剧情场景用来切换背景/嘴型。")]
+    public System.Action<DialogueLine, int> onLineShown;
+
     // 内部状态
     private bool isDialogueActive = false;
     private bool isTyping = false;
@@ -42,6 +46,8 @@ public class DialogueManager : MonoBehaviour
     private System.Action onDialogueComplete;
     
     private float currentDimAlpha = 0f;
+    private int _lineIndex = -1;
+    private int _lastInputFrame = -1;
 
     void Start()
     {
@@ -68,13 +74,14 @@ public class DialogueManager : MonoBehaviour
 
     void Update()
     {
-        if (isDialogueActive && waitingForClick)
+        // 点击 / 空格 / 回车推进：
+        // - 打字过程中按 = 立刻显示整句
+        // - 已显示完 = 下一句
+        // 用 _lastInputFrame 防止「ClickCatcher 按钮 OnClick」和这里的 Update 在同一帧重复推进。
+        if (isDialogueActive)
         {
             if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return) || Input.GetMouseButtonDown(0))
-            {
-                if (isTyping) SkipTypewriter();
-                else ShowNextLine();
-            }
+                HandleAdvanceInput();
         }
 
         if (dimBackgroundSprite != null)
@@ -104,6 +111,8 @@ public class DialogueManager : MonoBehaviour
         dialogueQueue.Clear();
         foreach (var line in lines) dialogueQueue.Enqueue(line);
 
+        _lineIndex = -1;
+        _lastInputFrame = -1;
         onDialogueComplete = onComplete;
         isDialogueActive = true;
 
@@ -133,6 +142,10 @@ public class DialogueManager : MonoBehaviour
         if (continueHint != null) continueHint.SetActive(false);
 
         HandleLive2D(line);
+
+        _lineIndex++;
+        CurrentLine = line;
+        if (onLineShown != null) onLineShown(line, _lineIndex);
 
         if (typewriterCoroutine != null) StopCoroutine(typewriterCoroutine);
 
@@ -177,9 +190,29 @@ public class DialogueManager : MonoBehaviour
 
     public void OnClick()
     {
+        HandleAdvanceInput();
+    }
+
+    /// <summary>
+    /// 统一的推进入口：打字中 = 跳过打字，已显示完 = 下一句。
+    /// Update 里的键盘/鼠标和 ClickCatcher 按钮的 OnClick 都走这里，同一帧只生效一次。
+    /// </summary>
+    private void HandleAdvanceInput()
+    {
         if (!isDialogueActive) return;
-        if (isTyping) { SkipTypewriter(); return; }
+        if (_lastInputFrame == Time.frameCount) return;
+
+        if (isTyping)
+        {
+            _lastInputFrame = Time.frameCount;
+            SkipTypewriter();
+            return;
+        }
+
+        if (!waitingForClick) return;
         if (Time.unscaledTime - currentLineStartTime < 0.1f) return;
+
+        _lastInputFrame = Time.frameCount;
         ShowNextLine();
     }
 
@@ -268,4 +301,24 @@ public class DialogueManager : MonoBehaviour
     }
 
     public bool IsActive => isDialogueActive;
+    public bool IsTyping => isTyping;
+    public bool IsWaitingForClick => waitingForClick;
+    public DialogueLine CurrentLine { get; private set; }
+
+    /// <summary>跳过整段对话（清空队列，仍会走正常的结束淡出和 onComplete 回调）。</summary>
+    public void SkipToEnd()
+    {
+        if (!isDialogueActive) return;
+
+        dialogueQueue.Clear();
+        if (typewriterCoroutine != null)
+        {
+            StopCoroutine(typewriterCoroutine);
+            typewriterCoroutine = null;
+        }
+        isTyping = false;
+        waitingForClick = false;
+
+        EndDialogue();
+    }
 }

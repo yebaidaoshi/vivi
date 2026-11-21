@@ -857,7 +857,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   screenFader: {fileID: 512711762}
-  gameSceneName: Cutscene_Stage
+  gameSceneName: island_map_tex
 --- !u!1 &869103990
 GameObject:
   m_ObjectHideFlags: 0

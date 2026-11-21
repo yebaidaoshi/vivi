@@ -1,0 +1,131 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a1f3d8c2b7e4f5a9c0d1e2f3a4b5c6d, type: 3}
+  m_Name: FriendShipDialogue
+  m_EditorClassIdentifier: 
+  layout:
+    boxHeight: 320
+    boxBottom: 30
+    boxSideMargin: 70
+    nameFontSize: 50
+    namePosX: 190
+    namePosY: 300
+    textFontSize: 50
+    textLeftRight: 190
+    textBottom: 96
+    textHeight: 150
+    hintFontSize: 21
+    hintRight: 230
+    hintBottom: 52
+    titleFontSize: 64
+  initialCg: {fileID: 21300000, guid: d0477214973f3a841b4fc1a5a5cffca1, type: 3}
+  dialogueBoxSprite: {fileID: 21300000, guid: dc024430fa9d1d340811a303d872957a, type: 3}
+  lines:
+  - speakerName: 
+    text: "\u5348\u540E\uFF0C\u56DE\u5C9B\u7684\u5C0F\u8239\u5728\u6D77\u4E0A\u8F7B\u8F7B\u6447\u6643\u3002"
+    cg: {fileID: 0}
+  - speakerName: 
+    text: "\u8239\u8231\u91CC\uFF0C\u8587\u8587\u9760\u7740\u53EF\u53EF\u7684\u80A9\u8180\uFF0C\u7761\u5F97\u6B63\u6C89\u3002"
+    cg: {fileID: 0}
+  - speakerName: "\u6D1B\u6D1B"
+    text: "\u5582\u2014\u2014\u53EF\u53EF\u3002\u5979\u8FD9\u662F\u7761\u4E86\u591A\u4E45\u4E86\uFF1F"
+    cg: {fileID: 21300000, guid: fcbe2593b8e98d54da34bf21018a6555, type: 3}
+  - speakerName: "\u53EF\u53EF"
+    text: "\u4ECE\u4E0A\u8239\u7761\u5230\u73B0\u5728\u3002\u4F60\u8BF4\u5462\u3002"
+    cg: {fileID: 0}
+  - speakerName: "\u6D1B\u6D1B"
+    text: "\u54C8\u54C8\uFF0C\u5634\u4E0A\u8BF4\u7740\u201C\u8FD9\u6B21\u4E00\u5B9A\u8981\u597D\u597D\u9053\u522B\u201D\uFF0C\u7ED3\u679C\u81EA\u5DF1\u5148\u7761\u6210\u8FD9\u6837\u3002"
+    cg: {fileID: 0}
+  - speakerName: "\u53EF\u53EF"
+    text: "\u5979\u53EA\u662F\u592A\u4E45\u6CA1\u56DE\u6765\u4E86\u2026\u2026\u8BA9\u5979\u7761\u5427\u3002"
+    cg: {fileID: 0}
+  - speakerName: "\u6D1B\u6D1B"
+    text: "\u7761\u5F97\u8FD9\u4E48\u9999\uFF0C\u68A6\u91CC\u5927\u6982\u5168\u662F\u9C7C\u6D3E\u5427\u3002"
+    cg: {fileID: 21300000, guid: 2cb6b509957deea429ed678b00b20d19, type: 3}
+  - speakerName: "\u53EF\u53EF"
+    text: "\u6211\u770B\u662F\u4F60\u60F3\u5403\u3002"
+    cg: {fileID: 21300000, guid: fcbe2593b8e98d54da34bf21018a6555, type: 3}
+  - speakerName: 
+    text: "\u8239\u8EAB\u8F7B\u8F7B\u4E00\u9707\uFF0C\u524D\u65B9\u4F20\u6765\u9760\u5CB8\u7684\u949F\u58F0\u3002"
+    cg: {fileID: 21300000, guid: d0477214973f3a841b4fc1a5a5cffca1, type: 3}
+  - speakerName: "\u6D1B\u6D1B"
+    text: "\u5514\uFF1F\u597D\u50CF\u5230\u4E86\u3002"
+    cg: {fileID: 21300000, guid: 3aae0692ae92c70438d725f2d1184af0, type: 3}
+  - speakerName: "\u8587\u8587"
+    text: "\u2026\u2026\u5514\u3002\u5230\u4E86\u5417\uFF1F"
+    cg: {fileID: 21300000, guid: e459d5700489ddf47915f2d1d81fda27, type: 3}
+  - speakerName: "\u53EF\u53EF"
+    text: "\u5230\u4E86\u3002"
+    cg: {fileID: 0}
+  - speakerName: "\u6D1B\u6D1B"
+    text: "\u54DF\uFF0C\u9192\u5566\u3002\u7761\u5F97\u53E3\u6C34\u90FD\u5FEB\u6D41\u51FA\u6765\u4E86\u3002"
+    cg: {fileID: 21300000, guid: f5f20704b6356ae4db801412e882f397, type: 3}
+  - speakerName: "\u8587\u8587"
+    text: "\u2026\u2026\u624D\u6CA1\u6709\u3002\u6211\u662F\u5728\u60F3\u4E8B\u60C5\u3002"
+    cg: {fileID: 0}
+  - speakerName: "\u6D1B\u6D1B"
+    text: "\u60F3\u4EC0\u4E48\uFF1F"
+    cg: {fileID: 0}
+  - speakerName: "\u8587\u8587"
+    text: "\u60F3\u8FD9\u6B21\u56DE\u6765\uFF0C\u5148\u53BB\u54EA\u91CC\u3002"
+    cg: {fileID: 0}
+  - speakerName: "\u53EF\u53EF"
+    text: "\u5148\u53BB\u6E2F\u53E3\u843D\u811A\u3002\u4E4B\u540E\u7684\u4E8B\uFF0C\u6162\u6162\u6765\u3002"
+    cg: {fileID: 0}
+  - speakerName: "\u8587\u8587"
+    text: "\u55EF\u2026\u2026\u8FD9\u6B21\uFF0C\u6211\u60F3\u591A\u7559\u4E00\u9635\u5B50\u3002"
+    cg: {fileID: 0}
+  - speakerName: "\u6D1B\u6D1B"
+    text: "\u8BF4\u5B9A\u4E86\u2014\u2014\u8C01\u5148\u8DD1\u6389\u7B97\u8C01\u8F93\u3002"
+    cg: {fileID: 0}
+  - speakerName: "\u8587\u8587"
+    text: "\u90A3\u6211\u5C31\u5148\u8D56\u7740\u4E0D\u8D70\u4E86\u3002"
+    cg: {fileID: 0}
+  - speakerName: 
+    text: "\u4E09\u4E2A\u4EBA\u7B11\u4F5C\u4E00\u56E2\u3002\u8239\u7A97\u5916\uFF0C\u9B54\u6CD5\u4E4B\u5C9B\u7684\u8F6E\u5ED3\u6E10\u6E10\u4ECE\u6D77\u96FE\u91CC\u6D6E\u73B0\u3002"
+    cg: {fileID: 21300000, guid: e459d5700489ddf47915f2d1d81fda27, type: 3}
+  - speakerName: "\u6D1B\u6D1B"
+    text: "\u770B\u2014\u2014\u662F\u9B54\u6CD5\u4E4B\u5C9B\uFF01"
+    cg: {fileID: 21300000, guid: f5f20704b6356ae4db801412e882f397, type: 3}
+  - speakerName: "\u8587\u8587"
+    text: "\u2026\u2026\u771F\u7684\u56DE\u6765\u4E86\u5462\u3002"
+    cg: {fileID: 0}
+  - speakerName: "\u53EF\u53EF"
+    text: "\u6B22\u8FCE\u56DE\u6765\uFF0C\u8587\u8587\u3002"
+    cg: {fileID: 0}
+  - speakerName: "\u8587\u8587"
+    text: "\u2026\u2026\u55EF\u3002\u6211\u56DE\u6765\u4E86\u3002"
+    cg: {fileID: 0}
+  - speakerName: 
+    text: "\u6D77\u98CE\u4ECE\u8237\u7A97\u7684\u7F1D\u9699\u91CC\u94BB\u8FDB\u6765\uFF0C\u5E26\u7740\u4E45\u8FDD\u7684\u3001\u54B8\u54B8\u7684\u5473\u9053\u3002"
+    cg: {fileID: 0}
+  - speakerName: 
+    text: "\u2014\u2014 \u5E8F\u7AE0 \xB7 \u91CD\u8FD4\u9B54\u6CD5\u4E4B\u5C9B \u2014\u2014"
+    cg: {fileID: 0}
+  playPrelude: 0
+  preludeSkeletonData: {fileID: 0}
+  preludeAnimationName: Epilogue
+  preludeMapFill: 1
+  preludeGraphicMaterial: {fileID: 0}
+  preludeAdditiveMaterial: {fileID: 0}
+  preludeMultiplyMaterial: {fileID: 0}
+  preludeScreenMaterial: {fileID: 0}
+  preludeLines: []
+  preludeEventName: SendEvent
+  preludeFallbackTimes: []
+  preludeFallbackEnd: 33
+  showChapterTitle: 0
+  chapterTitle: "\u5E8F\u7AE0 \xB7 \u91CD\u8FD4\u9B54\u6CD5\u4E4B\u5C9B"
+  chapterTitleHold: 1.6
+  nextSceneName: Cutscene_Stage
+  endHoldSeconds: 0.6
+  endFadeSeconds: 0.8
