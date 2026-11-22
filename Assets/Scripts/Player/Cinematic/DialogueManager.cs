@@ -49,6 +49,12 @@ public class DialogueManager : MonoBehaviour
     private int _lineIndex = -1;
     private int _lastInputFrame = -1;
 
+    // ★ 新增：Awake 时就关掉所有 Live2D 物体，不依赖 SetState
+    void Awake()
+    {
+        SetLive2DObjectsActive(false);
+    }
+
     void Start()
     {
         if (dialogueRoot != null) dialogueRoot.SetActive(false);
@@ -70,6 +76,25 @@ public class DialogueManager : MonoBehaviour
             dimBackgroundSprite.color = c;
             dimBackgroundSprite.gameObject.SetActive(false);
         }
+    }
+
+    // ★ 新增：直接开关 Live2D 物体的激活状态（不依赖 SetState 实现）
+    public void SetLive2DObjectsActive(bool active)
+    {
+        if (live2DActors == null) return;
+        foreach (var a in live2DActors)
+            if (a != null) a.gameObject.SetActive(active);
+    }
+
+    // ★ 新增：说话时才打开 Live2D，等一帧再播动作（让 Cubism 先初始化）
+    private IEnumerator ShowLive2DAndPlay(DialogueLine line)
+    {
+        if (!enableLive2D) yield break;
+        bool opened = false;
+        foreach (var a in live2DActors)
+            if (a != null && !a.gameObject.activeSelf) { a.gameObject.SetActive(true); opened = true; }
+        if (opened) yield return null;
+        HandleLive2D(line);
     }
 
     void Update()
@@ -141,7 +166,8 @@ public class DialogueManager : MonoBehaviour
         if (speakerNameText != null) speakerNameText.text = line.speakerName;
         if (continueHint != null) continueHint.SetActive(false);
 
-        HandleLive2D(line);
+        // ★ 改为协程：先确保 Live2D 已激活，再等一帧播动作
+        StartCoroutine(ShowLive2DAndPlay(line));
 
         _lineIndex++;
         CurrentLine = line;
@@ -222,13 +248,8 @@ public class DialogueManager : MonoBehaviour
         waitingForClick = false;
         isTyping = false;
 
-        if (enableLive2D)
-        {
-            foreach (var actor in live2DActors)
-            {
-                if (actor != null) actor.SetState(Live2DActor.ActorState.Hidden);
-            }
-        }
+        // ★ 对话结束直接关闭 Live2D 物体
+        SetLive2DObjectsActive(false);
 
         if (dialogueCanvasGroup != null)
         {

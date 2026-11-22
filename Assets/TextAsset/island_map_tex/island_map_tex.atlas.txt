@@ -1,20 +1,62 @@
 island_map_tex.png
-size:2048,2048
-filter:Linear,Linear
-pma:true
+size: 2048, 2048
+format: RGBA8888
+filter: Linear, Linear
+repeat: none
 Boat
-bounds:2,2,212,116
+  rotate: false
+  xy: 2, 2
+  size: 212, 116
+  orig: 212, 116
+  offset: 0, 0
+  index: -1
 Boat_Small
-bounds:351,451,200,100
+  rotate: false
+  xy: 351, 451
+  size: 200, 100
+  orig: 200, 100
+  offset: 0, 0
+  index: -1
 Focus
-bounds:2,1275,1280,720
+  rotate: false
+  xy: 2, 1275
+  size: 1280, 720
+  orig: 1280, 720
+  offset: 0, 0
+  index: -1
 aurora
-bounds:2,120,347,431
+  rotate: false
+  xy: 2, 120
+  size: 347, 431
+  orig: 347, 431
+  offset: 0, 0
+  index: -1
 island
-bounds:1284,926,301,357
+  rotate: false
+  xy: 1284, 926
+  size: 301, 357
+  orig: 301, 357
+  offset: 0, 0
+  index: -1
 island_Plane
-bounds:1645,1638,301,357
+  rotate: false
+  xy: 1645, 1638
+  size: 301, 357
+  orig: 301, 357
+  offset: 0, 0
+  index: -1
 map
-bounds:2,553,1280,720
+  rotate: false
+  xy: 2, 553
+  size: 1280, 720
+  orig: 1280, 720
+  offset: 0, 0
+  index: -1
 roro
-bounds:1284,1285,359,710
+  rotate: false
+  xy: 1284, 1285
+  size: 359, 710
+  orig: 359, 710
+  offset: 0, 0
+  index: -1
+

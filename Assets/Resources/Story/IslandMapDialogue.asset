@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: IslandMapDialogue
   m_EditorClassIdentifier: 
   layout:
-    boxHeight: 320
-    boxBottom: 30
-    boxSideMargin: 70
+    boxHeight: 0
+    boxBottom: 0
+    boxSideMargin: 0
     nameFontSize: 50
     namePosX: 190
     namePosY: 300
@@ -31,37 +31,91 @@ MonoBehaviour:
   dialogueBoxSprite: {fileID: 21300000, guid: dc024430fa9d1d340811a303d872957a, type: 3}
   lines: []
   playPrelude: 1
-  preludeSkeletonData: {fileID: 11400000, guid: 53d6b5cf366b5a54193a3603d716bc4c, type: 2}
-  preludeAnimationName: Epilogue
-  preludeMapFill: 1.05
-  preludeGraphicMaterial: {fileID: 2100000, guid: 4214515dcb4cdc5bc8c8b2942cd19a1b, type: 2}
-  preludeAdditiveMaterial: {fileID: 2100000, guid: 2e8245019faeb8c43b75f9ca3ac8ee34, type: 2}
-  preludeMultiplyMaterial: {fileID: 2100000, guid: 493e0ef7ece41f38ccee36e8ed7bee38, type: 2}
-  preludeScreenMaterial: {fileID: 2100000, guid: bab24c479f34eec45be6ea8595891569, type: 2}
-  preludeLines:
-  - speakerName: "\u65C1\u767D"
-    text: "\u5728\u9065\u8FDC\u7684\u6D77\u9762\u4E0A\uFF0C\u6709\u4E00\u5EA7\u7A0D\u5FAE\u6709\u70B9\u5947\u602A\u7684\u5C0F\u5C9B\u3002"
-    cg: {fileID: 0}
-  - speakerName: "\u65C1\u767D"
-    text: "\u5728\u8FD9\u5EA7\u4EBA\u8FF9\u7F55\u81F3\u7684\u5C9B\u4E0A\uFF0C\u67D0\u5929\u7A81\u7136\u51FA\u73B0\u4E86\u5B9B\u5982\u6781\u5149\u822C\u7684\u5149\u8292\u3002"
-    cg: {fileID: 0}
-  - speakerName: "\u65C1\u767D"
-    text: "\u5C9B\u4E0A\u7684\u5C45\u6C11\u4EEC\u4E3A\u6B64\u4E71\u4F5C\u4E00\u56E2\u3002"
-    cg: {fileID: 0}
-  - speakerName: "\u65C1\u767D"
-    text: "\u6D88\u606F\u8F6C\u773C\u95F4\u8D8A\u8FC7\u5927\u6D77\uFF0C\u4F20\u8FDB\u4E86\u4E00\u4F4D\u5546\u4EBA\u7684\u8033\u4E2D\u3002"
-    cg: {fileID: 0}
-  - speakerName: "\u65C1\u767D"
-    text: "\u88AB\u52FE\u8D77\u5174\u8DA3\u7684\u5979\uFF0C\u7ACB\u523B\u5E26\u7740\u968F\u4ECE\u4E58\u8239\u51FA\u6D77\uFF0C\u671D\u7740\u90A3\u5EA7\u5C9B\u51FA\u53D1\u4E86\u3002"
-    cg: {fileID: 0}
-  preludeEventName: SendEvent
-  preludeFallbackTimes:
-  - 1.5
-  - 6.77
-  - 13.67
-  - 17.75
-  - 24.58
-  preludeFallbackEnd: 33
+  skipWholePreludeOnEsc: 0
+  preludes:
+  - label: "\u5C0F\u5C9B\u5730\u56FE"
+    skeletonData: {fileID: 11400000, guid: 53d6b5cf366b5a54193a3603d716bc4c, type: 2}
+    animationName: Epilogue
+    mapFill: 1.05
+    graphicMaterial: {fileID: 2100000, guid: 4214515dcb4cdc5bc8c8b2942cd19a1b, type: 2}
+    additiveMaterial: {fileID: 2100000, guid: 2e8245019faeb8c43b75f9ca3ac8ee34, type: 2}
+    multiplyMaterial: {fileID: 2100000, guid: 493e0ef7ece41f38ccee36e8ed7bee38, type: 2}
+    screenMaterial: {fileID: 2100000, guid: bab24c479f34eec45be6ea8595891569, type: 2}
+    lines:
+    - speakerName: "\u65C1\u767D"
+      text: "\u5728\u9065\u8FDC\u7684\u6D77\u9762\u4E0A\uFF0C\u6709\u4E00\u5EA7\u7A0D\u5FAE\u6709\u70B9\u5947\u602A\u7684\u5C0F\u5C9B\u3002"
+      cg: {fileID: 0}
+    - speakerName: "\u65C1\u767D"
+      text: "\u5728\u8FD9\u5EA7\u4EBA\u8FF9\u7F55\u81F3\u7684\u5C9B\u4E0A\uFF0C\u67D0\u5929\u7A81\u7136\u51FA\u73B0\u4E86\u5B9B\u5982\u6781\u5149\u822C\u7684\u5149\u8292\u3002"
+      cg: {fileID: 0}
+    - speakerName: "\u65C1\u767D"
+      text: "\u5C9B\u4E0A\u7684\u5C45\u6C11\u4EEC\u4E3A\u6B64\u4E71\u4F5C\u4E00\u56E2\u3002"
+      cg: {fileID: 0}
+    - speakerName: "\u65C1\u767D"
+      text: "\u6D88\u606F\u8F6C\u773C\u95F4\u8D8A\u8FC7\u5927\u6D77\uFF0C\u4F20\u8FDB\u4E86\u4E00\u4F4D\u5546\u4EBA\u7684\u8033\u4E2D\u3002"
+      cg: {fileID: 0}
+    - speakerName: "\u65C1\u767D"
+      text: "\u88AB\u52FE\u8D77\u5174\u8DA3\u7684\u5979\uFF0C\u7ACB\u523B\u5E26\u7740\u968F\u4ECE\u4E58\u8239\u51FA\u6D77\uFF0C\u671D\u7740\u90A3\u5EA7\u5C9B\u51FA\u53D1\u4E86\u3002"
+      cg: {fileID: 0}
+    - speakerName: "\u65C1\u767D"
+      text: "\u7531\u4E8E\u51FA\u4E86\u4E8B\u6545\u5927\u8239\u649E\u4E0A\u4E86\u4E0D\u660E\u7269\u4F53
+        \u4E00\u884C\u4EBA\u4E4B\u80FD\u4E58\u5C0F\u8239\u4ECE\u5C0F\u5C9B\u897F\u4FA7\u767B\u5C9B"
+      cg: {fileID: 0}
+    eventName: SendEven
+    fallbackTimes:
+    - 1.5
+    - 6.77
+    - 13.67
+    - 17.75
+    - 24.58
+    - 33
+    fallbackEnd: 37.9
+    loop: 0
+    fadeInSeconds: 0.6
+    fadeOutSeconds: 0.6
+    holdAfterFinish: 0.2
+  - label: "\u79BB\u53BB\u4E0E\u5F52\u6765"
+    skeletonData: {fileID: 11400000, guid: 53d6b5cf366b5a54193a3603d716bc4c, type: 2}
+    animationName: back and forth
+    mapFill: 1.05
+    graphicMaterial: {fileID: 2100000, guid: 4214515dcb4cdc5bc8c8b2942cd19a1b, type: 2}
+    additiveMaterial: {fileID: 2100000, guid: 2e8245019faeb8c43b75f9ca3ac8ee34, type: 2}
+    multiplyMaterial: {fileID: 2100000, guid: 493e0ef7ece41f38ccee36e8ed7bee38, type: 2}
+    screenMaterial: {fileID: 2100000, guid: bab24c479f34eec45be6ea8595891569, type: 2}
+    lines:
+    - speakerName: "\u65C1\u767D"
+      text: "\u5728\u5C9B\u4E0A\u4E00\u884C\u4EBA\u7ECF\u5386\u4E86\u6709\u8DA3\u7684\u5192\u9669"
+      cg: {fileID: 0}
+    - speakerName: "\u65C1\u767D"
+      text: "\u5979\u4EEC\u6559\u8BAD\u4E86\u6E2F\u53E3\u7684\u90A3\u5E2E\u571F\u532A
+        \u6062\u590D\u4E86\u5C9B\u4E0A\u7684\u548C\u5E73\u4E0E\u79E9\u5E8F"
+      cg: {fileID: 0}
+    - speakerName: "\u65C1\u767D"
+      text: "\u5E76\u4E14\u7ED3\u4EA4\u4E86\u5C9B\u4E0A\u7684\u5C9B\u6C11\u4E0E\u9B54\u5973"
+      cg: {fileID: 0}
+    - speakerName: "\u65C1\u767D"
+      text: "\u76F8\u7EA6\u4E0B\u6B21\u5F52\u6765\u65F6 \u8981\u5E26\u5979\u4EEC\u4E00\u8D77\u79BB\u5F00\u5C0F\u5C9B
+        \u5230\u5927\u9646\u4E0A"
+      cg: {fileID: 0}
+    - speakerName: "\u65C1\u767D"
+      text: "\u800C\u4ECA\u5929\u5C31\u662F\u5979\u4EEC\u91CD\u8FD4\u9B54\u6CD5\u4E4B\u5C9B\u5C65\u884C\u8BFA\u8A00\u7684\u65E5\u5B50"
+      cg: {fileID: 0}
+    eventName: SendEvent
+    fallbackTimes:
+    - 0.6
+    - 4.5
+    - 9
+    - 13.5
+    - 17
+    fallbackEnd: 19.33
+    loop: 0
+    fadeInSeconds: 0.6
+    fadeOutSeconds: 0.6
+    holdAfterFinish: 0.2
+  preludeDefaultGraphicMaterial: {fileID: 2100000, guid: 4214515dcb4cdc5bc8c8b2942cd19a1b, type: 2}
+  preludeDefaultAdditiveMaterial: {fileID: 2100000, guid: 2e8245019faeb8c43b75f9ca3ac8ee34, type: 2}
+  preludeDefaultMultiplyMaterial: {fileID: 2100000, guid: 493e0ef7ece41f38ccee36e8ed7bee38, type: 2}
+  preludeDefaultScreenMaterial: {fileID: 2100000, guid: bab24c479f34eec45be6ea8595891569, type: 2}
   showChapterTitle: 1
   chapterTitle: "\u5E8F\u7AE0 \xB7 \u91CD\u8FD4\u9B54\u6CD5\u4E4B\u5C9B"
   chapterTitleHold: 1.6

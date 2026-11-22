@@ -48,8 +48,6 @@ public class Live2DActor : MonoBehaviour
     [Tooltip("勾选 = 对话立绘走「相机→RenderTexture→UI alpha」。注意：当前实现下同一场景多个角色会互相串（每台相机都能看到所有角色），且半分辨率会糊，默认先关掉")]
     public bool useScreenLayer = false;
 
-    private float _fadeT;
-
     private Live2DCanvasLayer _screenLayer;
     private float _screenAlpha;
 
@@ -68,6 +66,11 @@ public class Live2DActor : MonoBehaviour
     private Vector3 targetPosition;
     private Color targetColor;
     private float targetAlpha = 0f;
+
+    // ★ 新增：亮度淡入状态
+    private float _brightness;                                   // 0 = 黑色剪影，1 = 正常颜色
+    private Color _tint = Color.white;                           // 当前说话/聆听色调（不含淡入亮度）
+    private Color _lastApplied = new Color(-1f, -1f, -1f, -1f);  // 避免每帧重复写颜色
 
     // ---- 动作播放状态（全部由我们自己的计时器驱动，不依赖 SDK 的动作结束回调） ----
     private string _idleClipName = "";
@@ -146,6 +149,9 @@ public class Live2DActor : MonoBehaviour
 
             targetPosition = transform.localPosition;
             targetAlpha = 0f;
+            // 修复①：原本没给 targetColor 赋值，默认 (0,0,0,0)，
+            // 隐藏期间 MultiplyColor 会一路朝透明黑 lerp，出现时再从黑爬回白，所以又透又暗。
+            targetColor = Color.white;
 
             if (renderer != null) renderer.Opacity = 0f;
         }
@@ -161,8 +167,12 @@ public class Live2DActor : MonoBehaviour
             if (renderer != null && manageTransformAndFade) renderer.Opacity = 1f;
         }
 
+        // ★ 亮度淡入初始化（替换原来的 SetMultiplyColor(Color.white);）
+        _tint = Color.white;
+        _brightness = hideOnStart ? 0f : 1f;   // HUD 模式开局就是亮的
+        ApplyBrightness();
+
         // 模型里没有自动眨眼组件 → 补上（原版立绘会眨眼，否则待机很"死"）
-        SetMultiplyColor(Color.white);
         EnsureEyeBlink();
 
         // 回到稳定状态：世界空间直接渲染 + 移出屏幕收场（这部分已验证能正常显示）
@@ -235,7 +245,9 @@ public class Live2DActor : MonoBehaviour
                 {
                     transform.localPosition = stagePosition;
                     targetPosition = stagePosition;
-                    if (renderer != null) renderer.Opacity = 0f;
+                    if (renderer != null) renderer.Opacity = 1f;
+                    // ★ 从黑开始淡入（只在"刚出现"时重置，之后 Talking/Listening 切换不影响亮度）
+                    _tint = targetColor; _brightness = 0f; ApplyBrightness();
                 }
                 break;
 
@@ -246,7 +258,9 @@ public class Live2DActor : MonoBehaviour
                 {
                     transform.localPosition = stagePosition;
                     targetPosition = stagePosition;
-                    if (renderer != null) renderer.Opacity = 0f;
+                    if (renderer != null) renderer.Opacity = 1f;
+                    // ★ 从黑开始淡入
+                    _tint = targetColor; _brightness = 0f; ApplyBrightness();
                 }
                 break;
 
@@ -295,16 +309,16 @@ public class Live2DActor : MonoBehaviour
         }
         else
         {
-            _fadeT = Mathf.MoveTowards(_fadeT, targetAlpha, fadeStep);
-            renderer.Opacity = _fadeT;
+            // ★ 亮度淡入/淡出：模型始终不透明，所以不会透底
+            _brightness = Mathf.MoveTowards(_brightness, targetAlpha, fadeStep);
+            renderer.Opacity = (targetAlpha > 0.01f || _brightness > 0.01f) ? 1f : 0f;
         }
 
-        Color currentColor = cubismRenderers.Length > 0 ? cubismRenderers[0].MultiplyColor : Color.white;
-        if (currentColor != targetColor)
-        {
-            Color newColor = Color.Lerp(currentColor, targetColor, Time.deltaTime * moveSpeed);
-            SetMultiplyColor(newColor);
-        }
+        // ★ 说话 / 聆听色调（作用于 _tint，最后和亮度一起通过 ApplyBrightness 应用）
+        if (_tint != targetColor)
+            _tint = Color.Lerp(_tint, targetColor, Time.deltaTime * moveSpeed);
+
+        ApplyBrightness();
     }
 
     private void SetMultiplyColor(Color color)
@@ -314,6 +328,16 @@ public class Live2DActor : MonoBehaviour
         {
             if (r != null) r.MultiplyColor = color;
         }
+    }
+
+    // ★ 新增：把 _tint * _brightness 应用到每个 CubismRenderer 的 MultiplyColor
+    private void ApplyBrightness()
+    {
+        Color c = _tint * _brightness;
+        c.a = 1f;                       // alpha 永远是 1，不参与淡入
+        if (c == _lastApplied) return;
+        _lastApplied = c;
+        SetMultiplyColor(c);
     }
 
     public void SetExpression(string name)

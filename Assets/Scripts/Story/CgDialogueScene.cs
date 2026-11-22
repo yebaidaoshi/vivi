@@ -25,8 +25,9 @@ using UnityEngine.UI;
 /// 图片切换完全由 CgDialogueSequence 里每一句的「cg」决定：
 /// 那句拖了图就切过去（交叉淡入），留空就保持上一张不变。
 ///
-/// 如果数据里勾了「开场演出（playPrelude）」，会先在对话前播 Spine 动画（原作小岛地图 Epilogue），
-/// 期间按动画事件逐句显示旁白，演完再进 CG 对话（lines 为空时演完直接去 nextSceneName）。
+/// 如果数据里勾了「开场演出（playPrelude）」，会按 preludes 列表顺序播放多段 Spine 动画，
+/// 每段期间按动画事件逐句显示自己的旁白；一段播完自动切下一段，全部播完再进 CG 对话
+/// （lines 为空时直接去 nextSceneName）。
 /// </summary>
 [DisallowMultipleComponent]
 public class CgDialogueScene : MonoBehaviour
@@ -77,19 +78,24 @@ public class CgDialogueScene : MonoBehaviour
     private float _fadeAlpha = 1f;
     private float _titleAlpha;
 
-    // ================= 开场地图演出 =================
+    // ================= 开场 Spine 演出（多段顺序播放） =================
     private bool _preludeAvailable;
     private bool _preludeRunning;
-    private bool _preludeFinished;
+    private bool _preludeFinished;     // 当前这一段是否播完
+    private bool _preludeSkipAll;      // ESC 要跳过全部剩余段落
     private bool _preludeEventSeen;
     private bool _preludeTimerMode;
     private int _preludeLineIndex = -1;
+    private int _preludeEntryIndex = -1;
     private float _preludeStartTime;
+    private float _preludeAutoFallbackEnd;
+    private float[] _preludeAutoTimes;
     private Coroutine _preludeTypeRoutine;
 
     private SkeletonGraphic _preludeMap;
     private CanvasGroup _preludeMapGroup;
-    private SkeletonDataAsset _preludeData;
+    private CgPreludeAnimation _activePrelude;
+    private SkeletonDataAsset _activePreludeData;
 
     // ==================================================================
     //  生命周期
@@ -122,11 +128,12 @@ public class CgDialogueScene : MonoBehaviour
     {
         if (sequence == null || _finished) return;
 
-        // 开场地图演出：只响应 ESC 跳过（点击不跳过，避免点游戏窗口时误触）
+        // 开场 Spine 演出：只响应 ESC 跳过（点击不跳过，避免点游戏窗口时误触）
+        // 默认 ESC = 跳过当前这一段，继续播下一段；最后一段或勾了 skipWholePreludeOnEsc 时跳过全部
         if (_preludeRunning)
         {
             if (allowSkip && Input.GetKeyDown(skipKey))
-                FinishPrelude();
+                SkipCurrentPrelude();
             return;
         }
 
@@ -231,86 +238,78 @@ public class CgDialogueScene : MonoBehaviour
     {
         _preludeAvailable = false;
         if (sequence == null || !sequence.playPrelude) return;
-        if (sequence.preludeLines == null || sequence.preludeLines.Count == 0) return;
-        if (sequence.preludeSkeletonData == null)
+        if (sequence.preludes == null || sequence.preludes.Count == 0) return;
+
+        int usable = 0;
+        for (int i = 0; i < sequence.preludes.Count; i++)
         {
-            Debug.LogWarning("[CgDialogueScene] playPrelude 打开了，但 preludeSkeletonData 没填（在序列资产里拖入 SkeletonData）");
-            return;
+            if (IsPreludeEntryUsable(sequence.preludes[i])) usable++;
+            else if (sequence.preludes[i] != null)
+                Debug.LogWarning("[CgDialogueScene] 第 " + (i + 1) + " 段开场数据不可用（SkeletonData 或动画名没填），会跳过这一段");
         }
-
-        try
-        {
-            _preludeData = sequence.preludeSkeletonData;
-
-            SkeletonData data = _preludeData.GetSkeletonData(false);
-            if (data == null)
-            {
-                Debug.LogWarning("[CgDialogueScene] 开场 Spine 数据解析失败：" + _preludeData.name);
-                return;
-            }
-            if (string.IsNullOrEmpty(sequence.preludeAnimationName) ||
-                data.FindAnimation(sequence.preludeAnimationName) == null)
-            {
-                Debug.LogWarning("[CgDialogueScene] 开场 Spine 动画不存在：" + sequence.preludeAnimationName);
-                return;
-            }
-
-            Material graphicMaterial = sequence.preludeGraphicMaterial;
-            if (graphicMaterial == null)
-            {
-                Debug.LogWarning("[CgDialogueScene] preludeGraphicMaterial 为空（应为 SkeletonGraphicDefault.mat），开场可能不可见");
-            }
-
-            _preludeMap = SkeletonGraphic.NewSkeletonGraphicGameObject(_preludeData, _ui.canvas.transform, graphicMaterial);
-            if (_preludeMap == null)
-            {
-                Debug.LogWarning("[CgDialogueScene] 开场地图 SkeletonGraphic 创建失败");
-                return;
-            }
-            _preludeMap.raycastTarget = false;
-            _preludeMap.allowMultipleCanvasRenderers = true; // 支持 multiply 混合（地图暗角 Focus）
-            _preludeMap.additiveMaterial = sequence.preludeAdditiveMaterial;
-            _preludeMap.multiplyMaterial = sequence.preludeMultiplyMaterial;
-            _preludeMap.screenMaterial = sequence.preludeScreenMaterial;
-
-            RectTransform mapRect = _preludeMap.rectTransform;
-            mapRect.SetSiblingIndex(1); // 在背景之上、对话框之下
-            mapRect.anchorMin = new Vector2(0.5f, 0.5f);
-            mapRect.anchorMax = new Vector2(0.5f, 0.5f);
-            mapRect.pivot = new Vector2(0.5f, 0.5f);
-            mapRect.anchoredPosition = Vector2.zero;
-            mapRect.sizeDelta = new Vector2(2048f, 1154f);
-            mapRect.localScale = Vector3.one;
-
-            _preludeMapGroup = _preludeMap.gameObject.AddComponent<CanvasGroup>();
-            _preludeMapGroup.alpha = 0f;
-            _preludeMapGroup.blocksRaycasts = false;
-            _preludeMapGroup.interactable = false;
-
-            _preludeMap.Initialize(true);
-            if (_preludeMap.AnimationState == null)
-            {
-                Debug.LogWarning("[CgDialogueScene] 开场地图 AnimationState 为空");
-                return;
-            }
-            _preludeMap.AnimationState.Event += HandlePreludeEvent;
-            _preludeMap.AnimationState.Complete += HandlePreludeComplete;
-
-            ApplyPreludeMapScale(data);
-
-            _preludeMap.gameObject.SetActive(false);
-            _preludeAvailable = true;
-        }
-        catch (Exception e)
-        {
-            Debug.LogWarning("[CgDialogueScene] 开场地图初始化异常，跳过开场演出：" + e.Message);
-        }
+        _preludeAvailable = usable > 0;
     }
 
-    /// <summary>把 Spine 地图按“刚好放进屏幕”缩放（CanvasScaler 自适应，外接显示器/不同分辨率都不会只显示一点）。</summary>
-    private void ApplyPreludeMapScale(SkeletonData data)
+    /// <summary>这一段能不能播：SkeletonData 能解析、动画名存在。</summary>
+    private bool IsPreludeEntryUsable(CgPreludeAnimation entry)
     {
-        if (_preludeMap == null || data == null) return;
+        if (entry == null || entry.skeletonData == null) return false;
+        if (string.IsNullOrEmpty(entry.animationName)) return false;
+        SkeletonData data = entry.skeletonData.GetSkeletonData(false);
+        if (data == null) return false;
+        return data.FindAnimation(entry.animationName) != null;
+    }
+
+    /// <summary>按某一段配置创建 SkeletonGraphic（切段时重建，互不影响）。</summary>
+    private SkeletonGraphic BuildPreludeMap(CgPreludeAnimation entry, SkeletonData data)
+    {
+        Material graphic = entry.graphicMaterial != null ? entry.graphicMaterial : sequence.preludeDefaultGraphicMaterial;
+        Material additive = entry.additiveMaterial != null ? entry.additiveMaterial : sequence.preludeDefaultAdditiveMaterial;
+        Material multiply = entry.multiplyMaterial != null ? entry.multiplyMaterial : sequence.preludeDefaultMultiplyMaterial;
+        Material screen = entry.screenMaterial != null ? entry.screenMaterial : sequence.preludeDefaultScreenMaterial;
+
+        if (graphic == null)
+            Debug.LogWarning("[CgDialogueScene] 开场材质 preludeGraphicMaterial 没填（应为 SkeletonGraphicDefault 的 straight-alpha 版本），这段可能不可见");
+
+        SkeletonGraphic map = SkeletonGraphic.NewSkeletonGraphicGameObject(entry.skeletonData, _ui.canvas.transform, graphic);
+        if (map == null) return null;
+
+        map.raycastTarget = false;
+        map.allowMultipleCanvasRenderers = true; // 支持 multiply 混合（地图暗角等）
+        map.additiveMaterial = additive;
+        map.multiplyMaterial = multiply;
+        map.screenMaterial = screen;
+
+        RectTransform mapRect = map.rectTransform;
+        mapRect.SetSiblingIndex(1); // 在背景之上、对话框之下
+        mapRect.anchorMin = new Vector2(0.5f, 0.5f);
+        mapRect.anchorMax = new Vector2(0.5f, 0.5f);
+        mapRect.pivot = new Vector2(0.5f, 0.5f);
+        mapRect.anchoredPosition = Vector2.zero;
+        mapRect.sizeDelta = new Vector2(2048f, 1154f);
+        mapRect.localScale = Vector3.one;
+
+        CanvasGroup group = map.gameObject.AddComponent<CanvasGroup>();
+        group.alpha = 0f;
+        group.blocksRaycasts = false;
+        group.interactable = false;
+
+        map.Initialize(true);
+        if (map.AnimationState == null)
+        {
+            Destroy(map.gameObject);
+            return null;
+        }
+
+        ApplyPreludeMapScale(map, entry, data);
+        map.gameObject.SetActive(false);
+        return map;
+    }
+
+    /// <summary>把这一段 Spine 画面按“刚好放进屏幕”缩放（不同分辨率都不会只显示一点）。</summary>
+    private void ApplyPreludeMapScale(SkeletonGraphic map, CgPreludeAnimation entry, SkeletonData data)
+    {
+        if (map == null || entry == null || data == null) return;
 
         RectTransform canvasRect = _ui.canvas != null ? _ui.canvas.transform as RectTransform : null;
         float canvasW = 1920f, canvasH = 1080f;
@@ -321,52 +320,108 @@ public class CgDialogueScene : MonoBehaviour
         }
 
         float meshScale = (_ui.canvas != null) ? Mathf.Max(1f, _ui.canvas.referencePixelsPerUnit) : 100f;
-        // 这套 Spine 资产 SkeletonDataAsset.scale = 0.01，网格实际只有 data.Width 大小（约 2048 单位≈屏幕宽），
-        // 不是 data.Width × meshScale；少乘 scale 会把地图缩成几个像素的小点。
-        float dataScale = (_preludeData != null) ? Mathf.Max(0.000001f, _preludeData.scale) : 1f;
+        // 有的 Spine 资产 SkeletonDataAsset.scale = 0.01，网格实际是 data.Width × scale × meshScale，
+        // 少乘 scale 会把画面缩成几个像素的小点。
+        float dataScale = (entry.skeletonData != null) ? Mathf.Max(0.000001f, entry.skeletonData.scale) : 1f;
         float contentW = Mathf.Max(1f, data.Width * dataScale * meshScale);
         float contentH = Mathf.Max(1f, data.Height * dataScale * meshScale);
-        float fill = Mathf.Max(0.2f, sequence.preludeMapFill);
+        float fill = Mathf.Max(0.2f, entry.mapFill);
         float mapScale = Mathf.Min(canvasW * fill / contentW, canvasH * fill / contentH);
 
-        _preludeMap.rectTransform.localScale = new Vector3(mapScale, mapScale, 1f);
+        map.rectTransform.localScale = new Vector3(mapScale, mapScale, 1f);
     }
 
+    /// <summary>多段开场：一段接一段播，播完上一段自动切下一段；全部播完再回去走对话/切场景。</summary>
     private IEnumerator PreludeRoutine()
     {
         _preludeRunning = true;
-        _preludeFinished = false;
-        _preludeLineIndex = -1;
-        _preludeEventSeen = false;
-        _preludeTimerMode = false;
+        _preludeSkipAll = false;
 
-        // 开场时先藏 CG，避免地图透明区域露出后面的 CG；等布局好再算一次地图缩放
+        // 开场时先藏 CG，避免 Spine 透明区域露出后面的 CG
         _ui.SetCgAlpha(0f);
         _ui.SetSkipVisible(allowSkip);
-        if (_ui.skipHint != null) _ui.skipHint.text = "ESC 跳过开场";
+        if (_ui.skipHint != null) _ui.skipHint.text = "ESC 跳过本段";
         _ui.SetHintAlpha(0f);
         _ui.dialogueRoot.SetActive(false);
         _ui.dialogueGroup.alpha = 0f;
 
         Canvas.ForceUpdateCanvases();
-        if (_preludeData != null) ApplyPreludeMapScale(_preludeData.GetSkeletonData(false));
 
-        _preludeMap.gameObject.SetActive(true);
-        _preludeMapGroup.alpha = 0f;
-        _preludeStartTime = Time.unscaledTime;
-        _preludeMap.AnimationState.SetAnimation(0, sequence.preludeAnimationName, false);
-
-        // 地图淡入
-        float fadeIn = 0f;
-        while (fadeIn < 0.6f)
+        int total = sequence.preludes != null ? sequence.preludes.Count : 0;
+        for (int i = 0; i < total && !_preludeSkipAll; i++)
         {
-            fadeIn += Time.unscaledDeltaTime;
-            _preludeMapGroup.alpha = Mathf.Clamp01(fadeIn / 0.6f);
+            CgPreludeAnimation entry = sequence.preludes[i];
+            if (!IsPreludeEntryUsable(entry)) continue;
+            _preludeEntryIndex = i;
+            yield return PlayPreludeEntry(entry);
+        }
+
+        // 全部演完
+        _ui.SetSkipVisible(false);
+        if (_ui.skipHint != null) _ui.skipHint.text = "ESC 跳过";
+        StopPreludeTyping();
+        _ui.dialogueRoot.SetActive(false);
+        _ui.dialogueGroup.alpha = 0f;
+        _preludeRunning = false;
+    }
+
+    private IEnumerator PlayPreludeEntry(CgPreludeAnimation entry)
+    {
+        _activePrelude = entry;
+        _activePreludeData = entry.skeletonData;
+        _preludeFinished = false;
+        _preludeEventSeen = false;
+        _preludeTimerMode = false;
+        _preludeLineIndex = -1;
+
+        SkeletonData data = entry.skeletonData.GetSkeletonData(false);
+        if (data == null) yield break;
+
+        _preludeMap = BuildPreludeMap(entry, data);
+        if (_preludeMap == null)
+        {
+            Debug.LogWarning("[CgDialogueScene] 开场 SkeletonGraphic 创建失败，跳过这一段：" + entry.label);
+            yield break;
+        }
+        _preludeMapGroup = _preludeMap.GetComponent<CanvasGroup>();
+        _preludeMap.gameObject.SetActive(true);
+
+        // 兜底时间：没填 fallbackTimes 时按动画时长给旁白均分
+        float duration = data.FindAnimation(entry.animationName) != null ? data.FindAnimation(entry.animationName).Duration : 1f;
+        _preludeAutoFallbackEnd = entry.fallbackEnd > 0f ? entry.fallbackEnd : duration + 0.5f;
+        _preludeAutoTimes = null;
+        if ((entry.fallbackTimes == null || entry.fallbackTimes.Length == 0) &&
+            entry.lines != null && entry.lines.Count > 0)
+        {
+            int count = entry.lines.Count;
+            _preludeAutoTimes = new float[count];
+            for (int i = 0; i < count; i++)
+                _preludeAutoTimes[i] = duration * (i + 1f) / (count + 1f);
+        }
+
+        // 先让 Canvas 布局好，再算一次缩放
+        _ui.dialogueGroup.alpha = 0f;
+        _ui.dialogueRoot.SetActive(false);
+        Canvas.ForceUpdateCanvases();
+        ApplyPreludeMapScale(_preludeMap, entry, data);
+
+        _preludeMap.AnimationState.Event += HandlePreludeEvent;
+        _preludeMap.AnimationState.Complete += HandlePreludeComplete;
+        _preludeMap.AnimationState.SetAnimation(0, entry.animationName, entry.loop);
+        _preludeStartTime = Time.unscaledTime;
+
+        // 淡入
+        float fadeIn = Mathf.Max(0.01f, entry.fadeInSeconds);
+        float t = 0f;
+        while (t < fadeIn)
+        {
+            t += Time.unscaledDeltaTime;
+            if (_preludeMapGroup != null) _preludeMapGroup.alpha = Mathf.Clamp01(t / fadeIn);
             yield return null;
         }
-        _preludeMapGroup.alpha = 1f;
+        if (_preludeMapGroup != null) _preludeMapGroup.alpha = 1f;
 
-        // 等动画事件（旁白逐句出现）；没有事件就用兜底时间表
+        // 等这一段结束（动画事件 / Complete / 兜底时间 / 安保超时）
         while (!_preludeFinished)
         {
             float elapsed = Time.unscaledTime - _preludeStartTime;
@@ -374,44 +429,59 @@ public class CgDialogueScene : MonoBehaviour
             if (!_preludeEventSeen)
             {
                 float waitLimit = 3f;
-                if (sequence.preludeFallbackTimes != null && sequence.preludeFallbackTimes.Length > 0)
-                    waitLimit = Mathf.Max(2f, sequence.preludeFallbackTimes[0] + 1.5f);
+                if (entry.fallbackTimes != null && entry.fallbackTimes.Length > 0)
+                    waitLimit = Mathf.Max(2f, entry.fallbackTimes[0] + 1.5f);
+                else if (_preludeAutoTimes != null && _preludeAutoTimes.Length > 0)
+                    waitLimit = 2f;
+                else if (entry.lines == null || entry.lines.Count == 0)
+                    waitLimit = 0.5f;
                 if (elapsed > waitLimit) _preludeTimerMode = true;
             }
 
             if (_preludeTimerMode)
                 TickPreludeFallback(elapsed);
 
+            // 安保：非循环且远超动画时长时强制结束
+            if (!entry.loop && elapsed > duration + 3f)
+                FinishPrelude();
+
             yield return null;
         }
 
-        // 演出结束：淡出地图、淡入第一张 CG
-        _ui.SetSkipVisible(false);
-        if (_ui.skipHint != null) _ui.skipHint.text = "ESC 跳过";
-
-        bool hasCg = sequence.initialCg != null;
-        float fadeOut = 0f;
-        while (fadeOut < 0.8f)
+        if (_preludeMap != null && _preludeMap.AnimationState != null)
         {
-            fadeOut += Time.unscaledDeltaTime;
-            float a = Mathf.Clamp01(fadeOut / 0.8f);
-            if (_preludeMapGroup != null) _preludeMapGroup.alpha = 1f - a;
-            if (hasCg) _ui.SetCgAlpha(a);
-            yield return null;
+            _preludeMap.AnimationState.Event -= HandlePreludeEvent;
+            _preludeMap.AnimationState.Complete -= HandlePreludeComplete;
         }
-        if (hasCg) _ui.SetCgAlpha(1f);
-        if (_preludeMap != null) _preludeMap.gameObject.SetActive(false);
+
+        // 停一下再淡出，切换到下一段
+        if (entry.holdAfterFinish > 0f)
+            yield return new WaitForSecondsRealtime(entry.holdAfterFinish);
 
         StopPreludeTyping();
         _ui.dialogueRoot.SetActive(false);
         _ui.dialogueGroup.alpha = 0f;
-        _preludeRunning = false;
+
+        float fadeOut = Mathf.Max(0.01f, entry.fadeOutSeconds);
+        float f = 0f;
+        while (f < fadeOut)
+        {
+            f += Time.unscaledDeltaTime;
+            if (_preludeMapGroup != null) _preludeMapGroup.alpha = 1f - Mathf.Clamp01(f / fadeOut);
+            yield return null;
+        }
+
+        if (_preludeMap != null) Destroy(_preludeMap.gameObject);
+        _preludeMap = null;
+        _preludeMapGroup = null;
+        _activePrelude = null;
+        _activePreludeData = null;
     }
 
     private void HandlePreludeEvent(TrackEntry trackEntry, Spine.Event e)
     {
-        if (!_preludeRunning || e == null || e.Data == null) return;
-        if (e.Data.Name != sequence.preludeEventName) return;
+        if (!_preludeRunning || _activePrelude == null || e == null || e.Data == null) return;
+        if (e.Data.Name != _activePrelude.eventName) return;
 
         _preludeEventSeen = true;
 
@@ -434,26 +504,33 @@ public class CgDialogueScene : MonoBehaviour
 
     private void TickPreludeFallback(float elapsed)
     {
-        if (sequence.preludeFallbackTimes == null) return;
+        if (_activePrelude == null) return;
 
-        while (_preludeLineIndex + 1 < sequence.preludeLines.Count &&
-               _preludeLineIndex + 1 < sequence.preludeFallbackTimes.Length &&
-               elapsed >= sequence.preludeFallbackTimes[_preludeLineIndex + 1])
+        float[] times = _preludeAutoTimes;
+        if (_activePrelude.fallbackTimes != null && _activePrelude.fallbackTimes.Length > 0)
+            times = _activePrelude.fallbackTimes;
+
+        int lineCount = _activePrelude.lines != null ? _activePrelude.lines.Count : 0;
+        while (times != null &&
+               _preludeLineIndex + 1 < lineCount &&
+               _preludeLineIndex + 1 < times.Length &&
+               elapsed >= times[_preludeLineIndex + 1])
         {
             ShowPreludeLine(_preludeLineIndex + 1);
         }
 
-        if (elapsed >= sequence.preludeFallbackEnd)
+        if (elapsed >= _preludeAutoFallbackEnd)
             FinishPrelude();
     }
 
     private void ShowPreludeLine(int index)
     {
         if (_preludeFinished) return;
-        if (sequence.preludeLines == null || index < 0 || index >= sequence.preludeLines.Count) return;
+        if (_activePrelude == null || _activePrelude.lines == null) return;
+        if (index < 0 || index >= _activePrelude.lines.Count) return;
 
         _preludeLineIndex = index;
-        CgDialogueLine line = sequence.preludeLines[index];
+        CgDialogueLine line = _activePrelude.lines[index];
         if (line == null) return;
 
         _ui.dialogueRoot.SetActive(true);
@@ -463,6 +540,26 @@ public class CgDialogueScene : MonoBehaviour
 
         StopPreludeTyping();
         _preludeTypeRoutine = StartCoroutine(TypePreludeLine(line.text));
+    }
+
+    /// <summary>ESC：跳过当前这一段（最后一段或勾了 skipWholePreludeOnEsc 则跳过全部剩余）。</summary>
+    private void SkipCurrentPrelude()
+    {
+        if (!_preludeRunning) return;
+
+        bool last = true;
+        if (sequence.preludes != null)
+        {
+            for (int i = _preludeEntryIndex + 1; i < sequence.preludes.Count; i++)
+            {
+                if (IsPreludeEntryUsable(sequence.preludes[i])) { last = false; break; }
+            }
+        }
+
+        if (sequence.skipWholePreludeOnEsc || last)
+            _preludeSkipAll = true;
+
+        FinishPrelude();
     }
 
     private IEnumerator TypePreludeLine(string text)
@@ -705,14 +802,19 @@ public class CgDialogueScene : MonoBehaviour
                 sb.Append(line.text);
             }
         }
-        if (sequence.preludeLines != null)
+        if (sequence.preludes != null)
         {
-            for (int i = 0; i < sequence.preludeLines.Count; i++)
+            for (int i = 0; i < sequence.preludes.Count; i++)
             {
-                CgDialogueLine line = sequence.preludeLines[i];
-                if (line == null) continue;
-                sb.Append(line.speakerName);
-                sb.Append(line.text);
+                CgPreludeAnimation prelude = sequence.preludes[i];
+                if (prelude == null || prelude.lines == null) continue;
+                for (int j = 0; j < prelude.lines.Count; j++)
+                {
+                    CgDialogueLine line = prelude.lines[j];
+                    if (line == null) continue;
+                    sb.Append(line.speakerName);
+                    sb.Append(line.text);
+                }
             }
         }
         sb.Append(sequence.chapterTitle);

@@ -159,7 +159,11 @@ public class CutsceneManager : MonoBehaviour
         director.stopped += OnCutsceneStopped;
 
         if (dialogueManager != null)
+        {
             dialogueManager.gameObject.SetActive(true);
+            // ★ 新增：防止 DialogueManager 本来是关着的，Awake 没跑到
+            dialogueManager.SetLive2DObjectsActive(false);
+        }
     }
 
     private void RebuildDialogueSpineList()
@@ -557,6 +561,9 @@ public class CutsceneManager : MonoBehaviour
 
     private void SwitchBackToGameplay()
     {
+        // ★ 防跳过过场时 Live2D 残留（原先的 HideAllLive2D 已删除，改用直接开关物体）
+        if (dialogueManager != null) dialogueManager.SetLive2DObjectsActive(false);
+
         if (gameplayPlayer == null) return;
 
         float cinematicProgress = 0f;

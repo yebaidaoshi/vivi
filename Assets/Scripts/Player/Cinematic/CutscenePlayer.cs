@@ -62,6 +62,15 @@ public class CutscenePlayer : MonoBehaviour
     {
         if (persistAcrossScenes)
             DontDestroyOnLoad(gameObject);
+
+        // 提前激活并盖黑，修淡入"透底"（FadeImage 若一开始是未激活的，Start 里设 alpha 不会生效）
+        if (useFadeOut && fadeImage != null)
+        {
+            fadeImage.gameObject.SetActive(true);
+            var c = fadeImage.color;
+            c.a = 1f;
+            fadeImage.color = c;
+        }
     }
 
     void Start()
@@ -92,7 +101,10 @@ public class CutscenePlayer : MonoBehaviour
         }
 
         if (dialogueManager != null)
+        {
             dialogueManager.gameObject.SetActive(true);
+            dialogueManager.SetLive2DObjectsActive(false);
+        }
 
         StartCoroutine(PlayRoutine());
     }
@@ -184,6 +196,10 @@ public class CutscenePlayer : MonoBehaviour
 
     IEnumerator PlayRoutine()
     {
+        // ★ 新增：黑幕下先把 Timeline 摆到第 0 帧，淡入时看到的就是正确的开场画面
+        director.time = 0;
+        director.Evaluate();
+
         yield return new WaitForSecondsRealtime(startDelay);
 
         if (useFadeOut && fadeImage != null)
@@ -257,6 +273,8 @@ public class CutscenePlayer : MonoBehaviour
     IEnumerator EndRoutine()
     {
         isEnding = true;
+
+        if (dialogueManager != null) dialogueManager.SetLive2DObjectsActive(false);
 
         if (skipHintUI != null)
             skipHintUI.SetActive(false);
