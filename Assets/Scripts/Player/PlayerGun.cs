@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -170,17 +170,17 @@ namespace Player
 #if UNITY_EDITOR
             if (bulletPrefab == null)
             {
-                bulletPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/GameObject/_Bullet.prefab");
+                bulletPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Art/GameObject/_Bullet.prefab");
             }
 
             if (muzzleFlashPrefab == null)
             {
-                muzzleFlashPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/GameObject/MuzzleFlashLight.prefab");
+                muzzleFlashPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Art/GameObject/MuzzleFlashLight.prefab");
             }
 
             if (cartridgePrefab == null)
             {
-                cartridgePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/GameObject/SMG_Cartridge.prefab");
+                cartridgePrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Art/GameObject/SMG_Cartridge.prefab");
             }
 #endif
         }

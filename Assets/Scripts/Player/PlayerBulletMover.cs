@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Player
 {
@@ -40,7 +40,7 @@ namespace Player
             if (hitFxPrefab == null)
             {
                 hitFxPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(
-                    "Assets/GameObject/Bullet_GoldFire_Medium_Impact.prefab");
+                    "Assets/Art/GameObject/Bullet_GoldFire_Medium_Impact.prefab");
             }
 #endif
         }

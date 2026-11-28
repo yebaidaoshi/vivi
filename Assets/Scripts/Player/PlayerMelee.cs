@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.Rendering;
 using System.Collections.Generic;
 
@@ -231,7 +231,7 @@ namespace Player
 #if UNITY_EDITOR
         private static GameObject LoadPrefab(string prefabName)
         {
-            return AssetDatabase.LoadAssetAtPath<GameObject>("Assets/GameObject/" + prefabName + ".prefab");
+            return AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Art/GameObject/" + prefabName + ".prefab");
         }
 #endif
 

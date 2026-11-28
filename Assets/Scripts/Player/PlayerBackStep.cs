@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Player
 {
@@ -45,7 +45,7 @@ namespace Player
 			if (stepSmokePrefab == null)
 			{
 				stepSmokePrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(
-					"Assets/GameObject/Step_Smoke.prefab");
+					"Assets/Art/GameObject/Step_Smoke.prefab");
 			}
 #endif
         }

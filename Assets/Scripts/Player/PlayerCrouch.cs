@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 
 
@@ -172,7 +172,7 @@ namespace Player
 
                 slideSmokePrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(
 
-                    "Assets/GameObject/SlideEffect.prefab");
+                    "Assets/Art/GameObject/SlideEffect.prefab");
 
             }
 

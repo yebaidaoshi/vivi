@@ -1042,6 +1042,15 @@ public class Live2DRealtimeHud : MonoBehaviour
         _nextFlavorTime = now + Random.Range(config.idleFlavorDelay.x, config.idleFlavorDelay.y);
     }
 
+    /// <summary>
+    /// 给外部（比如游戏内对话框的头像）直接播一个动作，绕过 HUD 自己的"血量/事件决定状态"逻辑。
+    /// 播完不会自动回到 HUD 状态机，需要的话下一次 LateUpdate 会自然接管。
+    /// </summary>
+    public void PlayMotionExternal(string motionName, bool loop = false)
+    {
+        Play(motionName, loop);
+    }
+
     private void Play(string motionName, bool loop, bool isFlavor = false)
     {
         if (string.IsNullOrEmpty(motionName))

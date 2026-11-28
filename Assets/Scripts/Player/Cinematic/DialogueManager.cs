@@ -26,6 +26,10 @@ public class DialogueManager : MonoBehaviour
     public bool useTypewriter = true;
     public float typewriterSpeed = 0.03f;
 
+    [Header("玩家输入")]
+    [Tooltip("关掉 = 不响应鼠标/空格/回车推进，只能由脚本调用 AdvanceExternal（游戏内自动对话用）")]
+    public bool acceptPlayerInput = true;
+
     [Header("Live2D 功能")]
     public bool enableLive2D = true;
     public List<Live2DActor> live2DActors = new List<Live2DActor>();
@@ -103,7 +107,7 @@ public class DialogueManager : MonoBehaviour
         // - 打字过程中按 = 立刻显示整句
         // - 已显示完 = 下一句
         // 用 _lastInputFrame 防止「ClickCatcher 按钮 OnClick」和这里的 Update 在同一帧重复推进。
-        if (isDialogueActive)
+        if (isDialogueActive && acceptPlayerInput)
         {
             if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return) || Input.GetMouseButtonDown(0))
                 HandleAdvanceInput();
@@ -215,6 +219,12 @@ public class DialogueManager : MonoBehaviour
     }
 
     public void OnClick()
+    {
+        HandleAdvanceInput();
+    }
+
+    /// <summary>外部推进（自动对话的定时器用）：打字中就显示整句，已显示完就下一句。</summary>
+    public void AdvanceExternal()
     {
         HandleAdvanceInput();
     }

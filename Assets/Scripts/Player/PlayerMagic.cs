@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -83,13 +83,13 @@ namespace Player
 			if (manaFlowPrefab == null)
 			{
 				manaFlowPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(
-					"Assets/GameObject/ManaFlow.prefab");
+					"Assets/Art/GameObject/ManaFlow.prefab");
 			}
 
 			if (windMagicPrefab == null)
 			{
 				windMagicPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(
-					"Assets/GameObject/WindMagic.prefab");
+					"Assets/Art/GameObject/WindMagic.prefab");
 			}
 #endif
         }

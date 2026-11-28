@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Player
 {
@@ -67,7 +67,7 @@ namespace Player
             if (jumpSmokePrefab == null)
             {
                 jumpSmokePrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(
-                    "Assets/GameObject/JumpEffect.prefab");
+                    "Assets/Art/GameObject/JumpEffect.prefab");
             }
 #endif
         }

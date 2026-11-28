@@ -1,4 +1,4 @@
-/******************************************************************************
+﻿/******************************************************************************
  * Spine Runtimes License Agreement
  * Last updated July 28, 2023. Replaces all prior versions.
  *
@@ -52,7 +52,7 @@ namespace Spine.Unity.Editor {
 		static int wasPreferencesAssetCreated = 0;
 #endif
 
-		public const string SPINE_SETTINGS_ASSET_PATH = "Assets/Editor/SpineSettings.asset";
+		public const string SPINE_SETTINGS_ASSET_PATH = "Assets/Scripts/Editor/SpineSettings.asset";
 
 #if SPINE_TK2D
 		internal const float DEFAULT_DEFAULT_SCALE = 1f;

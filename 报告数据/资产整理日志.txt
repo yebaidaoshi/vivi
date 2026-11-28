@@ -1,0 +1,51 @@
+﻿DEL  Alps_Retake  202MB
+DEL  CocoH  169MB
+DEL  RoroH  152MB
+DEL  Vivi_Chimera  87MB
+DEL  Vivi_Slumleader  295MB
+DEL  Invi_Tentacle  45MB
+DEL  alps_1  5MB
+DEL  Alps_Sister  6MB
+DEL  Invi_0  7MB
+DEL  Roro_3  10MB
+DEL  WitchLeader  4MB
+DEL  MonoBehaviour  6MB
+DEL  MonoBehaviour_0  6MB
+DEL  MonoBehaviour_2  8MB
+DEL  Cubism/Samples
+MOVE Scenes -> 00_Scenes\Scenes
+MOVE Scripts -> 01_Scripts\Scripts
+MOVE Editor -> 01_Scripts\Editor
+MOVE Art -> 02_Art\Art
+MOVE Texture2D -> 02_Art\Texture2D
+MOVE GameObject -> 02_Art\GameObject
+MOVE Material -> 02_Art\Material
+MOVE Materials -> 02_Art\Materials
+MOVE Mesh -> 02_Art\Mesh
+MOVE Font -> 02_Art\Font
+MOVE Shader -> 02_Art\Shader
+MOVE Shaders -> 02_Art\Shaders
+MOVE VFX -> 02_Art\VFX
+MOVE Timelines -> 02_Art\Timelines
+MOVE Prefabs -> 02_Art\Prefabs
+MOVE Animations -> 02_Art\Animations
+MOVE AnimatorController -> 02_Art\AnimatorController
+MOVE character -> 02_Art\character
+MOVE PhysicsMaterial -> 02_Art\PhysicsMaterial
+MOVE Audio -> 03_Audio\Audio
+MOVE TextAsset -> 04_Data\TextAsset
+MOVE Resources -> 04_Data\Resources
+MOVE Settings -> 04_Data\Settings
+MOVE MonoBehaviour -> 04_Data\MonoBehaviour
+MOVE Inputs 位置在Settings -> 04_Data\Inputs 位置在Settings
+MOVE Plugins -> 05_Plugins\Plugins
+MOVE Live2D -> 05_Plugins\Live2D
+MOVE TextMesh Pro -> 05_Plugins\TextMesh Pro
+MOVE Spine Examples -> 05_Plugins\Spine Examples
+MOVE com.esotericsoftware.spine.timeline-4.1-2023-09-13 -> 05_Plugins\com.esotericsoftware.spine.timeline-4.1-2023-09-13
+MOVE Ludiq -> 05_Plugins\Ludiq
+MOVE Mirza Beig -> 05_Plugins\Mirza Beig
+MOVE _Restored -> 99_Backup\_Restored
+MOVE _OriginalEnemy -> 99_Backup\_OriginalEnemy
+MOVE deprecated -> 99_Backup\deprecated
+PATCHED scripts: CubismOriginalWorkflowSettings.cs, BindingAudioFinder.cs, CubismTextureImportSettings.cs, PlayerMagic.cs, EnemyAudioFinder.cs, Live2DHudPlayTest.cs, PlayerJump.cs, PlayerCrouch.cs, Live2DCoreImportFix.cs, PlayerMelee.cs, Live2DHudPrefabTools.cs, PlayerBackStep.cs, PlayerGun.cs, PlayerDash.cs, SlashPreviewWindow.cs, PlayerBulletMover.cs, SlashPreviewController.cs, SpinePreferences.cs
