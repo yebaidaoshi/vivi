@@ -28,9 +28,16 @@ namespace Enemy
         public EnemyAttackModule AttackModule => combat;
         public EnemyHealth Health => health;
 
+        /// <summary>左上角调试行开关（F1 切换）。ESC 菜单打开时会被临时关掉，避免盖在 UI 上。</summary>
+        public bool DebugOverlay
+        {
+            get { return debugOverlay; }
+            set { debugOverlay = value; }
+        }
+
         private void Awake()
         {
-            debugOverlay = true;
+            debugOverlay = false; // 默认关掉左上角调试行（F1 可打开），需要时再开
             EnsureModules();
             WireModules();
         }
