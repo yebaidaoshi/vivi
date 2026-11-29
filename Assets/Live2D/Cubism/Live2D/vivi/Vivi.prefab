@@ -956,11 +956,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _childDrawableRenderers:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 12045196390354778}
+  - {fileID: 1997565869806010354}
+  - {fileID: 8386784388802550233}
+  - {fileID: 2112082338332348370}
+  - {fileID: 7253080934599388433}
   _childPartColorEditors: []
   _isOverriddenPartMultiplyColors: 0
   _isOverriddenPartScreenColors: 0
@@ -3293,13 +3293,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _childDrawableRenderers:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 7641668153265309672}
+  - {fileID: 4400436625185240407}
+  - {fileID: 7511046590597196349}
+  - {fileID: 2758698966482153134}
+  - {fileID: 8122055881481528506}
+  - {fileID: 6661186183769890128}
+  - {fileID: 5683431328951803961}
   _childPartColorEditors: []
   _isOverriddenPartMultiplyColors: 0
   _isOverriddenPartScreenColors: 0
@@ -3875,21 +3875,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _childDrawableRenderers:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 8381010597884020759}
+  - {fileID: 6085919228895042913}
+  - {fileID: 8972785184800346690}
+  - {fileID: 3028566087830680009}
+  - {fileID: 25720386654485726}
+  - {fileID: 8270030670280109173}
+  - {fileID: 6889604956810847525}
+  - {fileID: 990092629088812373}
+  - {fileID: 1009725548413994080}
+  - {fileID: 5789325926649656252}
+  - {fileID: 9157465407834776775}
+  - {fileID: 3422764049932556416}
+  - {fileID: 3101990132305228158}
+  - {fileID: 7358162170942019836}
+  - {fileID: 1758198864276018877}
   _childPartColorEditors: []
   _isOverriddenPartMultiplyColors: 0
   _isOverriddenPartScreenColors: 0
@@ -4354,7 +4354,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Opacity: 1
-  _lastOpacity: 0
+  _lastOpacity: 1
   _isOverriddenModelMultiplyColors: 0
   _isOverriddenModelScreenColors: 0
   _modelMultiplyColor: {r: 0, g: 0, b: 0, a: 0}
@@ -4601,14 +4601,48 @@ MonoBehaviour:
   talkColor: {r: 1, g: 1, b: 1, a: 1}
   listenColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   fadeSpeed: 5
-  fadeSeconds: 0.35
+  fadeSeconds: 1
   idleClip: {fileID: 7400000, guid: 6d4bcdd351d09854a991b7b8ff520959, type: 2}
   motionClips:
   - {fileID: 7400000, guid: 6d4bcdd351d09854a991b7b8ff520959, type: 2}
+  - {fileID: 7400000, guid: 7b0356e091faacf4d911d6ec1b2e3735, type: 2}
+  - {fileID: 7400000, guid: 5265cc1506e365a42b86b9fda5e7cc98, type: 2}
+  - {fileID: 7400000, guid: 284457be51fb9d0428655763927bed88, type: 2}
+  - {fileID: 7400000, guid: 758f599a1fb158249af3e658c35fefc2, type: 2}
+  - {fileID: 7400000, guid: b25655a7756779c478b668c6623ee005, type: 2}
+  - {fileID: 7400000, guid: ab767526973339d40a8cec4374c3d0ab, type: 2}
+  - {fileID: 7400000, guid: 66d8338da4abb3b45b87a6d3f496d6c4, type: 2}
+  - {fileID: 7400000, guid: 033f38d9d5afb364aa40de8047df607f, type: 2}
+  - {fileID: 7400000, guid: 704f8121aeee6a342af55515f2eef571, type: 2}
+  - {fileID: 7400000, guid: 0781e81fb8c706d47b06bd8c61113fad, type: 2}
+  - {fileID: 7400000, guid: a0f7bd6ad28a6344fa0f90f42964e137, type: 2}
+  - {fileID: 7400000, guid: df908705032fe654d8928c196bc3b358, type: 2}
+  - {fileID: 7400000, guid: 2e4fcf277d1ec0044896d15d83236ba0, type: 2}
+  - {fileID: 7400000, guid: 81ce9dfef98b7434a8f28281ee427b1a, type: 2}
+  - {fileID: 7400000, guid: 39245c3652f33b84b84c1d0b4ed7809c, type: 2}
+  - {fileID: 7400000, guid: 2a75ae653b8d2be4f899b7a33de3f425, type: 2}
+  - {fileID: 7400000, guid: 92243a403b8f3c54c933df5da6f05a82, type: 2}
+  - {fileID: 7400000, guid: 99a4d37e47d6b1b49be594d5db763d26, type: 2}
+  - {fileID: 7400000, guid: 596667ac5df294b48aa5be209f5ef6a5, type: 2}
+  - {fileID: 7400000, guid: a39180a97e66af34ca6ddbfc1b4758d2, type: 2}
+  - {fileID: 7400000, guid: e88cc974ea72e6142bb6f698fa4e2744, type: 2}
+  - {fileID: 7400000, guid: b947610fc8967e04b9467fd79cade094, type: 2}
   - {fileID: 7400000, guid: a4d46a030e7a5e24d854a35f10bc2839, type: 2}
   - {fileID: 7400000, guid: 20c965790c45dd044ab51458765933a2, type: 2}
+  - {fileID: 7400000, guid: f1d1ab0a34f56e64aa020ca4de3828d5, type: 2}
+  - {fileID: 7400000, guid: 70ca8cf620f13184c86acc81c843ea96, type: 2}
+  - {fileID: 7400000, guid: f777e391cd3d8e641b24d34afdf73599, type: 2}
+  - {fileID: 7400000, guid: 8a4cfb4c3ee42e94294648cdefa77e23, type: 2}
+  - {fileID: 7400000, guid: 6f739ad563455a449974664f33dc18ac, type: 2}
+  - {fileID: 7400000, guid: 645dbdf090e19ea4b8aa3781f0f1fcb8, type: 2}
+  - {fileID: 7400000, guid: 7a8e22c9b5c5f104186f6dd3404a14c2, type: 2}
+  - {fileID: 7400000, guid: 852e091c02c285e4db90837c79019804, type: 2}
+  - {fileID: 7400000, guid: e4ef73d08fd16fb468721aca9574e1a8, type: 2}
+  - {fileID: 7400000, guid: 78c3b97426a4c034f92bc65ba93f84e7, type: 2}
+  - {fileID: 7400000, guid: 1e410434cc0d2dc488537d95d7597976, type: 2}
+  - {fileID: 7400000, guid: 4067d14fbaf9acb44984d778f6da5017, type: 2}
   postMotionOverlap: 0.15
-  debugMotion: 1
+  debugMotion: 0
   hideOnStart: 1
   manageTransformAndFade: 1
   hideInPlace: 1
@@ -7850,21 +7884,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _childDrawableRenderers:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 8060565475840962818}
+  - {fileID: 1981987873818881628}
+  - {fileID: 9011146096573629336}
+  - {fileID: 7276590520289470303}
+  - {fileID: 1399544495602313732}
+  - {fileID: 1782973624873434590}
+  - {fileID: 1367506601470403427}
+  - {fileID: 6463649799692864317}
+  - {fileID: 792420047284768939}
+  - {fileID: 3134729740751032580}
   _childPartColorEditors:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 284687526913670442}
+  - {fileID: 293421936017767396}
+  - {fileID: 4057219339672764830}
+  - {fileID: 8167543563483186871}
   _isOverriddenPartMultiplyColors: 0
   _isOverriddenPartScreenColors: 0
   _multiplyColor: {r: 1, g: 1, b: 1, a: 1}
@@ -8570,20 +8604,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _childDrawableRenderers:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 7739178895815842842}
+  - {fileID: 17108614026761689}
+  - {fileID: 1615635955998722241}
+  - {fileID: 5682694307904131312}
+  - {fileID: 5730557096871177232}
+  - {fileID: 4989023813391277909}
+  - {fileID: 1619154156648049550}
+  - {fileID: 2166572029315337983}
+  - {fileID: 8910154899521759723}
+  - {fileID: 8868129057082392370}
+  - {fileID: 6338102299234861633}
+  - {fileID: 1968482066935327963}
+  - {fileID: 5716886092759108008}
+  - {fileID: 7655451908926974322}
   _childPartColorEditors: []
   _isOverriddenPartMultiplyColors: 0
   _isOverriddenPartScreenColors: 0

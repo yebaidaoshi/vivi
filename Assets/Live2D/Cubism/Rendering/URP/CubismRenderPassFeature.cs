@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Copyright(c) Live2D Inc. All rights reserved.
  *
  * Use of this source code is governed by the Live2D Open Software license
@@ -1682,6 +1682,14 @@ namespace Live2D.Cubism.Rendering.URP
                 // These are intermediate composite/mask buffers that are sampled in shaders, so MSAA must be disabled.
                 // multisample textures cannot be sampled directly.
                 descriptor.msaaSamples = 1;
+
+                // The common RT is composited back over the camera color with premultiplied-alpha blending
+                // (Blit.shader uses "Blend One OneMinusSrcAlpha"), so it MUST keep an alpha channel.
+                // HDR 32-bit camera formats (B10G11R11_UFloatPack32) have no alpha; if the camera target uses
+                // one, fall back to a 64-bit HDR format. Otherwise alpha reads as 1 and the whole screen is
+                // replaced by the (transparent) common RT, turning black behind the models.
+                if (descriptor.graphicsFormat == UnityEngine.Experimental.Rendering.GraphicsFormat.B10G11R11_UFloatPack32)
+                    descriptor.graphicsFormat = UnityEngine.Experimental.Rendering.GraphicsFormat.R16G16B16A16_SFloat;
                 RenderingUtils.ReAllocateIfNeeded(ref _commonRenderingTextureHandle, descriptor,
                     FilterMode.Point, TextureWrapMode.Repeat, name: "CommonTexture");
                 RenderingUtils.ReAllocateIfNeeded(ref _commonTemporaryTextureHandle, descriptor,
@@ -1781,6 +1789,16 @@ namespace Live2D.Cubism.Rendering.URP
         [Tooltip("Render eligible models directly to the camera target (skipping the intermediate RenderTexture) to save fill rate and VRAM. Models requiring blend modes or offscreen drawing fall back to the conventional path automatically.")]
         public bool EnableDirectRendering = false;
 
+        /// <summary>
+        /// When enabled and the camera has post-processing on, Cubism models are drawn after the
+        /// post-processing passes so the Live2D artwork is NOT affected by Bloom / Vignette / Color
+        /// Grading. Cameras without post-processing keep the original injection point.
+        /// （Live2D 立绘不吃后处理滤镜。）
+        /// </summary>
+        [SerializeField]
+        [Tooltip("相机开了后处理时，Live2D 放在后处理之后绘制：立绘不吃 Bloom/暗角/调色，背景照常吃。")]
+        public bool RenderAfterPostProcessing = true;
+
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
         /// <summary>
         /// When enabled, every pooled offscreen RenderTexture is cleared with a full-screen clear at the
@@ -1850,6 +1868,13 @@ namespace Live2D.Cubism.Rendering.URP
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
             _mScriptablePass.EnableOffscreenPreClear = EnableOffscreenPreClear;
 #endif
+
+            // Inject after post-processing (when the camera uses it) so Live2D is not color graded.
+            // URP detects AfterRenderingPostProcessing passes and defers the final blit accordingly.
+            _mScriptablePass.renderPassEvent =
+                (RenderAfterPostProcessing && renderingData.cameraData.postProcessEnabled)
+                    ? RenderPassEvent.AfterRenderingPostProcessing
+                    : RenderPassEvent.AfterRenderingTransparents;
 
             renderer.EnqueuePass(_mScriptablePass);
         }

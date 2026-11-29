@@ -20,6 +20,8 @@ public class DialogueManager : MonoBehaviour
     [Header("背景变暗（2D Sprite）")]
     public SpriteRenderer dimBackgroundSprite;
     public float dimAlpha = 0.6f;
+    [Tooltip("实际压暗上限。旧场景里 dimAlpha 被设成 0.8（几乎全黑），这里用上限限制成只暗一点；想更暗就调大，想更亮就调小。")]
+    [Range(0f, 1f)] public float dimAlphaLimit = 0.4f;
     public float dimFadeSpeed = 3f;
 
     [Header("打字机效果")]
@@ -33,6 +35,11 @@ public class DialogueManager : MonoBehaviour
     [Header("Live2D 功能")]
     public bool enableLive2D = true;
     public List<Live2DActor> live2DActors = new List<Live2DActor>();
+
+    [Header("中文字体")]
+    [Tooltip("留空则运行时从 Resources/Fonts/hanatotyoutyo 生成动态 TMP 字体，中文不会显示成方框。")]
+    public Font dialogueFont;
+    public string dialogueFontResourcePath = "Fonts/hanatotyoutyo";
 
     [Header("逐句回调（运行时绑定，不需要在面板里填）")]
     [Tooltip("每显示新的一句时回调（当前句, 行索引从 0 开始）。CG 剧情场景用来切换背景/嘴型。")]
@@ -53,10 +60,63 @@ public class DialogueManager : MonoBehaviour
     private int _lineIndex = -1;
     private int _lastInputFrame = -1;
 
+    // 中文 TMP 字体（整个工程共用一个运行时生成的字库）
+    private static TMP_FontAsset _runtimeFont;
+    private static bool _runtimeFontTried;
+    private TMP_FontAsset _fontAsset;
+
     // ★ 新增：Awake 时就关掉所有 Live2D 物体，不依赖 SetState
     void Awake()
     {
         SetLive2DObjectsActive(false);
+        ApplyDialogueFont();
+    }
+
+    /// <summary>把说话人 / 正文 / 继续提示换成中文动态字体，避免 LiberationSans 缺字形显示成方框。</summary>
+    private void ApplyDialogueFont()
+    {
+        Font source = dialogueFont;
+        if (source == null && !string.IsNullOrEmpty(dialogueFontResourcePath))
+            source = Resources.Load<Font>(dialogueFontResourcePath);
+
+        if (source == null)
+        {
+            Debug.LogWarning("[DialogueManager] 没找到中文字体 Resources/" + dialogueFontResourcePath);
+            return;
+        }
+
+        _fontAsset = GetRuntimeFontAsset(source);
+        if (_fontAsset == null) return;
+
+        ApplyFontTo(speakerNameText);
+        ApplyFontTo(dialogueText);
+        if (continueHint != null)
+            ApplyFontTo(continueHint.GetComponentInChildren<TextMeshProUGUI>(true));
+    }
+
+    private void ApplyFontTo(TextMeshProUGUI text)
+    {
+        if (text == null) return;
+        text.font = _fontAsset;
+        if (_fontAsset.material != null) text.fontSharedMaterial = _fontAsset.material;
+    }
+
+    /// <summary>运行时用 TTF 生成动态 TMP 字体资源（整套对话统一用这一个）。</summary>
+    private static TMP_FontAsset GetRuntimeFontAsset(Font font)
+    {
+        if (font == null) return null;
+        if (_runtimeFontTried) return _runtimeFont;
+        _runtimeFontTried = true;
+        try
+        {
+            _runtimeFont = TMP_FontAsset.CreateFontAsset(font);
+            if (_runtimeFont != null) _runtimeFont.name = font.name + " (Runtime)";
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogWarning("[DialogueManager] 运行时生成 TMP 中文字体失败: " + e.Message);
+        }
+        return _runtimeFont;
     }
 
     void Start()
@@ -115,7 +175,7 @@ public class DialogueManager : MonoBehaviour
 
         if (dimBackgroundSprite != null)
         {
-            float target = isDialogueActive ? dimAlpha : 0f;
+            float target = isDialogueActive ? Mathf.Min(dimAlpha, dimAlphaLimit) : 0f;
             currentDimAlpha = Mathf.MoveTowards(currentDimAlpha, target, Time.unscaledDeltaTime * dimFadeSpeed);
             
             Color c = dimBackgroundSprite.color;

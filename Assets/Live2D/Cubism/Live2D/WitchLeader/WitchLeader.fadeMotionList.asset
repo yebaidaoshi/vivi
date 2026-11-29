@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 403ae2dd693bb1d4b924f6b8d206b053, type: 3}
+  m_Name: WitchLeader.fadeMotionList
+  m_EditorClassIdentifier: 
+  MotionInstanceIds: b0d8fdff1ed6fdffeed3fdff66d2fdffbed1fdff3acffdff06cefdff5ecdfdffd2ccfdffbacbfdff4acbfdff2ecbfdffa2cafdffdec9fdff6ec9fdffe2c8fdff3ec7fdffb2c6fdff26c6fdff
+  CubismFadeMotionObjects:
+  - {fileID: 11400000, guid: 8edd58f6099069947b192acc65b1f91d, type: 2}
+  - {fileID: 11400000, guid: 0b09a6a4f9eceb54391457f140326687, type: 2}
+  - {fileID: 11400000, guid: addfd08c3b5052949abf19a90beb2fe2, type: 2}
+  - {fileID: 11400000, guid: db2806381e994a0409549f513449e54c, type: 2}
+  - {fileID: 11400000, guid: 2899e1efdd950a34c8a045814240db05, type: 2}
+  - {fileID: 11400000, guid: 01937405c4e42f647a032f4edc0d0695, type: 2}
+  - {fileID: 11400000, guid: a1bac329bc6b32442a3ca02115ee0eec, type: 2}
+  - {fileID: 11400000, guid: a26d414848fb59f47a56c1b10def7142, type: 2}
+  - {fileID: 11400000, guid: 2954cf5c7e4c0af4d8e6885ae3cf9e12, type: 2}
+  - {fileID: 11400000, guid: 568df643d4f7bd14ea553aa5b6605bef, type: 2}
+  - {fileID: 11400000, guid: ab44a93709cea9740bff8916aa596ab2, type: 2}
+  - {fileID: 11400000, guid: 64bfa017ad5eb6e43a2d8119fd796483, type: 2}
+  - {fileID: 11400000, guid: 6b2da772669e68e49aaa5feb44104647, type: 2}
+  - {fileID: 11400000, guid: cba8d1ea43c52ba4e9079cc870b7e83e, type: 2}
+  - {fileID: 11400000, guid: d8dbdccd64a6ff840ab31a0e29bb0a66, type: 2}
+  - {fileID: 11400000, guid: bc51b702b1a08e145b759432fa8ebe1b, type: 2}
+  - {fileID: 11400000, guid: 4ed9b10cc5feab44cb54ffceb4e55c63, type: 2}
+  - {fileID: 11400000, guid: 0ce8640509ada7047920741027575654, type: 2}
+  - {fileID: 11400000, guid: cadd4824395d4164894a8c16c0d94150, type: 2}
