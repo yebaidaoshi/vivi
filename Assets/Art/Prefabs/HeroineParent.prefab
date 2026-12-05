@@ -4730,6 +4730,7 @@ MonoBehaviour:
   inputReader: {fileID: 0}
   motor: {fileID: 0}
   jump: {fileID: 0}
+  airAttackControl: 0.75
   crouch: {fileID: 0}
   melee: {fileID: 7336585275533452022}
   gun: {fileID: 1078425776871141442}
@@ -4758,6 +4759,28 @@ MonoBehaviour:
   overlayMaterial: {fileID: 2100000, guid: c0c0f863c224b384181aa586c5a60c7b, type: 2}
   sortingOrderOffset: 1
   cancelableAt: 0.78333336
+  perfectShakeDuration: 0.16
+  perfectShakeStrength: 0.3
+  perfectExtraInvincible: 0.08
+  perfectDodgeGuard: 0.15
+  afterimageShader: {fileID: 4800000, guid: 3757da8a8402e254e9890b3c4573f21f, type: 3}
+  afterimageColor: {r: 0.759434, g: 0.90377355, b: 1, a: 1}
+  ghostAlpha: 0.5
+  afterimageCount: 10
+  afterimageInterval: 0.045
+  afterimageFirstDelay: 0
+  afterimageLifetime: 0.2
+  maxAfterimages: 8
+  dodgeAfterimageColor: {r: 0.55, g: 0.82, b: 1, a: 1}
+  dodgeGhostAlpha: 0.5
+  dodgeAfterimageCount: 4
+  dodgeAfterimageInterval: 0.045
+  dodgeAfterimageLife: 0.3
+  dodgeAfterimageDelay: 0.3
+  flatSilhouette: 1
+  afterimageSearchRadius: 4
+  trailOnFlashSilhouette: 1
+  outlineOnFlashSilhouette: 0
 --- !u!114 &6773082326232641233
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4835,6 +4858,12 @@ MonoBehaviour:
   slashSpawn: {fileID: 0}
   slashOffset: {x: 0.7, y: 4}
   slashLifetime: 1.2
+  meleeLungeAccel: 1400
+  afterimageInterval: 0.06
+  afterimageLifetime: 0.24
+  afterimageWindow: 0.32
+  attackForwardDrift: 3
+  motionBlurIntensity: 0.85
 --- !u!114 &1078425776871141442
 MonoBehaviour:
   m_ObjectHideFlags: 0

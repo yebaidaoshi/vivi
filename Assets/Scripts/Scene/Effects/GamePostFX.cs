@@ -5,24 +5,27 @@ using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// 原作在每个场景里都放了一套（或几套）URP Global Volume：Bloom / Vignette / SplitToning 为主，
-/// 部分场景还有 ColorAdjustments / Tonemapping / FilmGrain / LensDistortion 等；主相机也都开着 Post Processing。
-/// 本脚本在运行时给「有玩家、且场景里还没有 Volume」的游玩场景补一个默认 Volume，
-/// 并打开主相机的后处理，让所有场景都带上原作的色彩，不需要往每个场景里摆物体。
+/// 原作是「**每个场景一套**」后处理：48 个场景一共 56 个 VolumeProfile（`Forest1`、`Beach`、`Village`、`MENU`…），
+/// 每个场景 1~7 个 Global Volume 叠着；主相机都开着 Post Processing。
+/// 本脚本在运行时给「有玩家、且场景里还没有 Volume」的游玩场景补一个 Global Volume，并打开主相机后处理。
 ///
-/// - 默认参数来自原作 NewForest1 的 Forest1 profile（见 Resources/PostFX/GamePostFX.asset）；
-/// - 场景里已经有全局 Volume（例如 Cutscene_Stage 的 Main Camera Profile）时不会重复添加；
+/// 找 profile 的顺序（和 <see cref="SceneLightingRig"/> 一致，都是「按场景名」）：
+/// 1. `Resources/PostFX/&lt;场景名&gt;`（例如 `Resources/PostFX/forest.asset`）—— 这个场景自己的调色；
+/// 2. 找不到就用 `Resources/PostFX/GamePostFX.asset` 当默认（= 原作 Forest1 那套）。
+///
+/// - 场景里已经有生效的全局 Volume（例如 Cutscene_Stage 相机上的 Main Camera Profile）时不会重复添加；
 /// - 主菜单 / 纯过场（场景里没有 PlayerController）不处理，交给自己场景的 Volume。
 /// </summary>
 [DisallowMultipleComponent]
 public class GamePostFX : MonoBehaviour
 {
-    private const string ProfilePath = "PostFX/GamePostFX";
+    private const string ProfileFolder = "PostFX/";
+    private const string DefaultProfilePath = "PostFX/GamePostFX";
 
     private static GamePostFX _instance;
 
     private VolumeProfile _profile;
-    private bool _profileLoaded;
+    private string _profileSceneName;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Init()
@@ -59,11 +62,16 @@ public class GamePostFX : MonoBehaviour
         // 只处理有玩家的游玩场景；菜单 / 纯过场由它们自己的 Volume 管
         if (FindObjectOfType<PlayerController>() == null) return;
 
-        // 场景里已经有全局 Volume 就不插手（原作也是每个场景各自一套）
+        // 场景里已经有「真正生效」的全局 Volume 就不插手（原作也是每个场景各自一套）
+        // 注意：暂停菜单自己那个 MENU Volume 平时 weight = 0（不参与混合），不能算数。
         var volumes = FindObjectsOfType<Volume>(true);
         for (int i = 0; i < volumes.Length; i++)
         {
-            if (volumes[i] != null && volumes[i].isGlobal) return;
+            var v = volumes[i];
+            if (v == null || !v.isGlobal) continue;
+            if (v.sharedProfile == null) continue;
+            if (!v.enabled || v.weight <= 0.0001f) continue;
+            return;
         }
 
         var cam = Camera.main;
@@ -86,7 +94,7 @@ public class GamePostFX : MonoBehaviour
         var camData = cam.GetUniversalAdditionalCameraData();
         if (camData != null) camData.renderPostProcessing = true;
 
-        var profile = GetProfile();
+        var profile = GetProfile(scene.name);
         if (profile == null) return;
 
         // 先建好再激活，保证 VolumeManager 拿到的是完整状态
@@ -102,17 +110,26 @@ public class GamePostFX : MonoBehaviour
         go.SetActive(true);
     }
 
-    private VolumeProfile GetProfile()
+    /// <summary>
+    /// 找调色 profile 的顺序：
+    /// 1. <c>Resources/PostFX/&lt;场景名&gt;</c> —— 这个场景固定用的（最优先，想让某场景固定用某个滤镜就放这个）；
+    /// 2. <c>Resources/PostFX/Library/&lt;名字&gt;</c> —— 在游戏里按 F8 的滤镜面板里选过的那个（PlayerPrefs 记住）；
+    /// 3. <c>Resources/PostFX/GamePostFX</c> —— 默认（= 原作 Forest1 那套）。
+    /// </summary>
+    private VolumeProfile GetProfile(string sceneName)
     {
-        if (_profileLoaded) return _profile;
-        _profileLoaded = true;
+        if (_profile != null && _profileSceneName == sceneName) return _profile;
 
-        _profile = Resources.Load<VolumeProfile>(ProfilePath);
+        _profile = Resources.Load<VolumeProfile>(ProfileFolder + sceneName);
+        if (_profile == null) _profile = PostFXLibrary.Saved;
+        if (_profile == null) _profile = Resources.Load<VolumeProfile>(DefaultProfilePath);
         if (_profile == null)
         {
-            Debug.LogWarning("[GamePostFX] 没找到 Resources/" + ProfilePath + "，改用代码内置的 Forest1 参数。");
+            Debug.LogWarning("[GamePostFX] 没找到 Resources/" + DefaultProfilePath + "，改用代码内置的 Forest1 参数。");
             _profile = BuildFallbackProfile();
         }
+
+        _profileSceneName = sceneName;
         return _profile;
     }
 

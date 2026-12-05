@@ -6,6 +6,8 @@ using Player;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using UnityEngine.TextCore.LowLevel;
 using UnityEngine.UI;
@@ -49,6 +51,9 @@ public class PauseMenu : MonoBehaviour
     private const string FullscreenKey = "vivi.display.fullscreen";
     private const string ResolutionKey = "vivi.display.resIndex";
 
+    /// <summary>原作每个场景都有的 MENU VolumeProfile（压暗 + 去饱和），本工程复刻在 Resources/PostFX/MenuPostFX。</summary>
+    private const string MenuPostFXPath = "PostFX/MenuPostFX";
+
     private static readonly Vector2Int[] ResolutionOptions =
     {
         new Vector2Int(1280, 720),
@@ -90,6 +95,7 @@ public class PauseMenu : MonoBehaviour
     private TextMeshProUGUI _fullscreenInfoText;
     private Image _fadeImage;
     private AudioSource _sfx;
+    private Volume _menuVolume;
 
     private readonly List<MenuEntry> _entries = new List<MenuEntry>();
     private readonly List<SettingRow> _settingsRows = new List<SettingRow>();
@@ -277,6 +283,8 @@ public class PauseMenu : MonoBehaviour
 
     private void ApplyPauseState(bool paused)
     {
+        SetMenuPostFX(paused);
+
         if (paused)
         {
             _savedTimeScale = Time.timeScale > 0.0001f ? Time.timeScale : 1f;
@@ -351,6 +359,66 @@ public class PauseMenu : MonoBehaviour
             }
             _hiddenCanvases.Clear();
         }
+    }
+
+    // ==================================================================
+    //  原作 MENU 后处理（开菜单时压暗 + 去饱和）
+    // ==================================================================
+
+    /// <summary>
+    /// 原作每个场景都挂了一个 MENU profile：开菜单时 ColorAdjustments
+    /// postExposure -0.15 / contrast 55 / saturation -100（背景整套变暗去色）。
+    /// 第一次开菜单时才创建 Volume，免得 GamePostFX 把「场景里已经有 Volume」当真而不再加游玩调色。
+    /// </summary>
+    private void SetMenuPostFX(bool on)
+    {
+        if (on)
+        {
+            if (_menuVolume == null) _menuVolume = CreateMenuVolume();
+            if (_menuVolume != null) _menuVolume.weight = 1f;
+        }
+        else if (_menuVolume != null)
+        {
+            _menuVolume.weight = 0f;
+        }
+    }
+
+    private Volume CreateMenuVolume()
+    {
+        VolumeProfile profile = Resources.Load<VolumeProfile>(MenuPostFXPath);
+        if (profile == null)
+        {
+            Debug.LogWarning("[PauseMenu] 没找到 Resources/" + MenuPostFXPath + "，改用代码内置的 MENU 参数。");
+            profile = BuildFallbackMenuProfile();
+        }
+        if (profile == null) return null;
+
+        var go = new GameObject("[Menu Volume]");
+        go.layer = 0; // 主相机的 Volume Layer Mask = Default
+        go.transform.SetParent(transform, false);
+
+        var volume = go.AddComponent<Volume>();
+        volume.isGlobal = true;
+        volume.priority = 100f;   // 高于 GamePostFX 的 0：ColorAdjustments 用这份，Bloom/暗角落回游玩那套
+        volume.blendDistance = 0f;
+        volume.weight = 0f;       // 关着的时候完全不参与混合
+        volume.sharedProfile = profile;
+        return volume;
+    }
+
+    /// <summary>原作 MENU profile 的 ColorAdjustments 三个值（备用，缺资产时用）。</summary>
+    private static VolumeProfile BuildFallbackMenuProfile()
+    {
+        var profile = ScriptableObject.CreateInstance<VolumeProfile>();
+        profile.name = "MenuPostFX (Runtime)";
+
+        var color = profile.Add<ColorAdjustments>();
+        color.active = true;
+        color.postExposure.Override(-0.15f);
+        color.contrast.Override(55f);
+        color.saturation.Override(-100f);
+
+        return profile;
     }
 
     // ==================================================================

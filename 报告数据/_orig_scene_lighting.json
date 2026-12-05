@@ -1,0 +1,778 @@
+[
+ {
+  "scene": "__RealScenes/AbandonedFactoryPartA.unity",
+  "lights": 7,
+  "point": 4,
+  "freeform": 2,
+  "sprite": 0,
+  "param": 0,
+  "glob": 1,
+  "lighting": "1db7756ecc96e954f9516735e0275d14",
+  "lighting_asset": "LightingSettings\\BasementEntranceSettings.lighting",
+  "volumes": [
+   "MonoBehaviour\\MENU.asset",
+   "MonoBehaviour\\Forest1.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/AbandonedFactoryPartB.unity",
+  "lights": 5,
+  "point": 3,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 2,
+  "lighting": "1db7756ecc96e954f9516735e0275d14",
+  "lighting_asset": "LightingSettings\\BasementEntranceSettings.lighting",
+  "volumes": [
+   "MonoBehaviour\\Coco_2.asset",
+   "MonoBehaviour\\AbandonedFactory.asset",
+   "MonoBehaviour\\MENU.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/AlpsPartA.unity",
+  "lights": 15,
+  "point": 13,
+  "freeform": 1,
+  "sprite": 0,
+  "param": 0,
+  "glob": 1,
+  "lighting": "6cd17728084d4a749bbb065bb348d74c",
+  "lighting_asset": "Scenes\\__RealScenes\\AlpsPartA\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\AlpsPartA.asset",
+   "MonoBehaviour\\MENU.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/AlpsPartB.unity",
+  "lights": 47,
+  "point": 45,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 2,
+  "lighting": "535fe009082c7954caf8d069d18aaebb",
+  "lighting_asset": "Scenes\\__RealScenes\\AlpsPartB\\AlpsPartBSettings.lighting",
+  "volumes": [
+   "MonoBehaviour\\AlpsPartA 2.asset",
+   "MonoBehaviour\\AlpsPartA 1.asset",
+   "MonoBehaviour\\MENU.asset",
+   "MonoBehaviour\\AlpsPartB.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/BackToBeachRework.unity",
+  "lights": 8,
+  "point": 2,
+  "freeform": 2,
+  "sprite": 3,
+  "param": 0,
+  "glob": 1,
+  "lighting": "4e6a8be09b89fc74382e82ee3d9ceac0",
+  "lighting_asset": "Scenes\\__RealScenes\\BackToBeachRework\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\BacktoBeach.asset",
+   "MonoBehaviour\\MENU.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/Bandage.unity",
+  "lights": 16,
+  "point": 9,
+  "freeform": 4,
+  "sprite": 0,
+  "param": 0,
+  "glob": 3,
+  "lighting": "82f9e712d938a884da33fd9b583340ca",
+  "lighting_asset": "Scenes\\__RealScenes\\Bandage\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\BandageEnd.asset",
+   "MonoBehaviour\\ErikaFightWater.asset",
+   "MonoBehaviour\\ErikaFight.asset",
+   "MonoBehaviour\\MENU.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/BasementEntrance.unity",
+  "lights": 53,
+  "point": 44,
+  "freeform": 1,
+  "sprite": 0,
+  "param": 0,
+  "glob": 8,
+  "lighting": "1db7756ecc96e954f9516735e0275d14",
+  "lighting_asset": "LightingSettings\\BasementEntranceSettings.lighting",
+  "volumes": [
+   "MonoBehaviour\\Basement.asset",
+   "MonoBehaviour\\_PlanePPS.asset",
+   "MonoBehaviour\\BasementStairs.asset",
+   "MonoBehaviour\\MENU.asset",
+   "MonoBehaviour\\Forest1.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/BasementSecond.unity",
+  "lights": 35,
+  "point": 28,
+  "freeform": 2,
+  "sprite": 0,
+  "param": 0,
+  "glob": 5,
+  "lighting": "1db7756ecc96e954f9516735e0275d14",
+  "lighting_asset": "LightingSettings\\BasementEntranceSettings.lighting",
+  "volumes": [
+   "MonoBehaviour\\Basement.asset",
+   "MonoBehaviour\\BasementStairs.asset",
+   "MonoBehaviour\\MENU.asset",
+   "MonoBehaviour\\Forest1.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/BasementThird.unity",
+  "lights": 31,
+  "point": 24,
+  "freeform": 2,
+  "sprite": 0,
+  "param": 0,
+  "glob": 5,
+  "lighting": "1db7756ecc96e954f9516735e0275d14",
+  "lighting_asset": "LightingSettings\\BasementEntranceSettings.lighting",
+  "volumes": [
+   "MonoBehaviour\\Basement.asset",
+   "MonoBehaviour\\_PlanePPS.asset",
+   "MonoBehaviour\\BasementStairs.asset",
+   "MonoBehaviour\\MENU.asset",
+   "MonoBehaviour\\Forest1.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/Beach.unity",
+  "lights": 1,
+  "point": 0,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 1,
+  "lighting": "4b83f04dab3c34c42a46e0af89f0a462",
+  "lighting_asset": "Scenes\\__RealScenes\\Beach\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\MENU.asset",
+   "MonoBehaviour\\Beach.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/Beach3.unity",
+  "lights": 3,
+  "point": 2,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 1,
+  "lighting": "1e51c9b4d6b8b594a9a5b9db03918e62",
+  "lighting_asset": "Scenes\\__RealScenes\\Beach3\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\MENU.asset",
+   "MonoBehaviour\\Beach.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/BeachForestnew.unity",
+  "lights": 7,
+  "point": 2,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 5,
+  "lighting": "4e0f0afa1a4661c44919a6505475c02a",
+  "lighting_asset": "Scenes\\__RealScenes\\BeachForestnew\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\MENU.asset",
+   "MonoBehaviour\\Beach.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/BeachShipWreck.unity",
+  "lights": 1,
+  "point": 0,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 1,
+  "lighting": "148705b5ffcaf1645933421e74f01e03",
+  "lighting_asset": "Scenes\\__RealScenes\\BeachShipWreck\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\MENU.asset",
+   "MonoBehaviour\\Beach.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/CaptiveAlps.unity",
+  "lights": 21,
+  "point": 5,
+  "freeform": 15,
+  "sprite": 0,
+  "param": 0,
+  "glob": 1,
+  "lighting": "8047c46847b50ef4aa5b02cf9131ac50",
+  "lighting_asset": "Scenes\\__RealScenes\\CaptiveAlps\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\MENU.asset",
+   "MonoBehaviour\\CaptiveAlps.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/CaptiveAlpsB.unity",
+  "lights": 37,
+  "point": 5,
+  "freeform": 31,
+  "sprite": 0,
+  "param": 0,
+  "glob": 1,
+  "lighting": "389deb11572bb2e469601421a73f98b0",
+  "lighting_asset": "Scenes\\__RealScenes\\CaptiveAlpsB\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\MENU.asset",
+   "MonoBehaviour\\CaptiveAlps.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/Chimera.unity",
+  "lights": 3,
+  "point": 2,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 1,
+  "lighting": "965d2c02170261b40b20db1fb07ff13b",
+  "lighting_asset": "Scenes\\__RealScenes\\Chimera\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\ChimeraDistortion.asset",
+   "MonoBehaviour\\ViviChimera.asset",
+   "MonoBehaviour\\MENU.asset",
+   "MonoBehaviour\\Chimera.asset",
+   "MonoBehaviour\\ChimeraStart.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/Epilogue.unity",
+  "lights": 29,
+  "point": 12,
+  "freeform": 9,
+  "sprite": 0,
+  "param": 0,
+  "glob": 8,
+  "lighting": "e9a53b27d61c79748ae5a78932d09487",
+  "lighting_asset": "Scenes\\__RealScenes\\Epilogue\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\SummonGargoyleKun.asset",
+   "MonoBehaviour\\ErikaFight.asset",
+   "MonoBehaviour\\EndRollPPS.asset",
+   "MonoBehaviour\\MENU.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/Gallery.unity",
+  "lights": 0,
+  "point": 0,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 0,
+  "lighting": "8d7dbc89ac8c75e47b133a1d0e65fb4b",
+  "lighting_asset": "Scenes\\__RealScenes\\Gallery\\Settings.lighting.lighting",
+  "volumes": []
+ },
+ {
+  "scene": "__RealScenes/GalleryScenes/CG/CGAlpsHyena.unity",
+  "lights": 1,
+  "point": 0,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 1,
+  "lighting": "1240d3675c34c034a9aed226aaeeb7a2",
+  "lighting_asset": "Scenes\\__RealScenes\\GalleryScenes\\CG\\CGAlpsHyena\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\ToSenka_0.asset",
+   "MonoBehaviour\\MENU.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/GalleryScenes/CG/CGAlpsMen.unity",
+  "lights": 1,
+  "point": 0,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 1,
+  "lighting": "4bde377c9e1e52c419c60b251402e43d",
+  "lighting_asset": "Scenes\\__RealScenes\\GalleryScenes\\CG\\CGAlpsMen\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\ToSenka_0.asset",
+   "MonoBehaviour\\MENU.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/GalleryScenes/CG/CGFluffy.unity",
+  "lights": 1,
+  "point": 0,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 1,
+  "lighting": "18694d0d9abbc57438136c010c793781",
+  "lighting_asset": "Scenes\\__RealScenes\\GalleryScenes\\CG\\CGFluffy\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\ToSenka_0.asset",
+   "MonoBehaviour\\MENU.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/GalleryScenes/CG/CGLizard.unity",
+  "lights": 1,
+  "point": 0,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 1,
+  "lighting": "519c59070c3e9f545a2d518282631cfa",
+  "lighting_asset": "Scenes\\__RealScenes\\GalleryScenes\\CG\\CGLizard\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\ToSenka_0.asset",
+   "MonoBehaviour\\MENU.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/GalleryScenes/CG/CGSlime.unity",
+  "lights": 1,
+  "point": 0,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 1,
+  "lighting": "4b8f96e7f72c83048aedce082645769b",
+  "lighting_asset": "Scenes\\__RealScenes\\GalleryScenes\\CG\\CGSlime\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\ToSenka_0.asset",
+   "MonoBehaviour\\MENU.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/GalleryScenes/CG/CGVillageGirl.unity",
+  "lights": 1,
+  "point": 0,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 1,
+  "lighting": "58584327c6a3aa249b50112159f4b5cf",
+  "lighting_asset": "Scenes\\__RealScenes\\GalleryScenes\\CG\\CGVillageGirl\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\ToSenka_0.asset",
+   "MonoBehaviour\\MENU.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/GalleryScenes/GallerySideView.unity",
+  "lights": 15,
+  "point": 10,
+  "freeform": 3,
+  "sprite": 0,
+  "param": 0,
+  "glob": 2,
+  "lighting": "5b5e1f1b4a79a6e42ba735400455653e",
+  "lighting_asset": "Scenes\\__RealScenes\\GalleryScenes\\GallerySideView\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\ImpFatTongue3.asset",
+   "MonoBehaviour\\ImpFatTongue1.asset",
+   "MonoBehaviour\\ToSenka_0.asset",
+   "MonoBehaviour\\MENU.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/GalleryScenes/Live2D/Live2DAlps.unity",
+  "lights": 1,
+  "point": 0,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 1,
+  "lighting": "7b227e5df6625d54b8f9e88d3084810d",
+  "lighting_asset": "Scenes\\__RealScenes\\GalleryScenes\\Live2D\\Live2DAlps\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\Alps.asset",
+   "MonoBehaviour\\ToSenka_0.asset",
+   "MonoBehaviour\\MENU.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/GalleryScenes/Live2D/Live2DCoco.unity",
+  "lights": 1,
+  "point": 0,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 1,
+  "lighting": "a94e44188dd21b143af38b8a0819c077",
+  "lighting_asset": "Scenes\\__RealScenes\\GalleryScenes\\Live2D\\Live2DCoco\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\Coco_2.asset",
+   "MonoBehaviour\\ToSenka_0.asset",
+   "MonoBehaviour\\MENU.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/GalleryScenes/Live2D/Live2DMonaka.unity",
+  "lights": 1,
+  "point": 0,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 1,
+  "lighting": "05f31b3c9d7885e4e81faeded194ec56",
+  "lighting_asset": "Scenes\\__RealScenes\\GalleryScenes\\Live2D\\Live2DMonaka\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\Monaka.asset",
+   "MonoBehaviour\\ToSenka_0.asset",
+   "MonoBehaviour\\MENU.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/GalleryScenes/Live2D/Live2DRoro.unity",
+  "lights": 1,
+  "point": 0,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 1,
+  "lighting": "07810a7f13537414596e7dbc43529988",
+  "lighting_asset": "Scenes\\__RealScenes\\GalleryScenes\\Live2D\\Live2DRoro\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\ToSenka_0.asset",
+   "MonoBehaviour\\MENU.asset",
+   "MonoBehaviour\\Roro2.asset",
+   "MonoBehaviour\\Roro.asset",
+   "MonoBehaviour\\Roro3.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/GalleryScenes/Live2D/Live2DViviChimera.unity",
+  "lights": 1,
+  "point": 0,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 1,
+  "lighting": "33d78b9b7b3029946906c050ddd9a5ad",
+  "lighting_asset": "Scenes\\__RealScenes\\GalleryScenes\\Live2D\\Live2DViviChimera\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\ToSenka_0.asset",
+   "MonoBehaviour\\ViviChimera.asset",
+   "MonoBehaviour\\MENU.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/GalleryScenes/Live2D/Live2DViviSlum.unity",
+  "lights": 1,
+  "point": 0,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 1,
+  "lighting": "2bfac5c7036b67e448a738e18e7cc3fd",
+  "lighting_asset": "Scenes\\__RealScenes\\GalleryScenes\\Live2D\\Live2DViviSlum\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\ViviSL.asset",
+   "MonoBehaviour\\ToSenka_0.asset",
+   "MonoBehaviour\\MENU.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/INN.unity",
+  "lights": 24,
+  "point": 9,
+  "freeform": 7,
+  "sprite": 0,
+  "param": 0,
+  "glob": 8,
+  "lighting": "1efd0396839dced4f8aefdf2369ca3d7",
+  "lighting_asset": "Scenes\\__RealScenes\\INN\\INNSettings.lighting",
+  "volumes": [
+   "MonoBehaviour\\INNOut.asset",
+   "MonoBehaviour\\INN.asset",
+   "MonoBehaviour\\MENU.asset",
+   "MonoBehaviour\\INN Night.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/ImpFatTongue.unity",
+  "lights": 105,
+  "point": 87,
+  "freeform": 16,
+  "sprite": 0,
+  "param": 0,
+  "glob": 2,
+  "lighting": "a4ef76e01567184499e9d44c246e6da6",
+  "lighting_asset": "Scenes\\__RealScenes\\ImpFatTongue\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\ImpFatTongue3.asset",
+   "MonoBehaviour\\ImpFatTongue1.asset",
+   "MonoBehaviour\\ToSenka_0.asset",
+   "MonoBehaviour\\ImpFatTongue4.asset",
+   "MonoBehaviour\\ImpFatTongue2.asset",
+   "MonoBehaviour\\MENU.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/MeetCamelia.unity",
+  "lights": 36,
+  "point": 24,
+  "freeform": 4,
+  "sprite": 0,
+  "param": 0,
+  "glob": 8,
+  "lighting": "1db7756ecc96e954f9516735e0275d14",
+  "lighting_asset": "LightingSettings\\BasementEntranceSettings.lighting",
+  "volumes": [
+   "MonoBehaviour\\Basement.asset",
+   "MonoBehaviour\\_PlanePPS.asset",
+   "MonoBehaviour\\BasementStairs.asset",
+   "MonoBehaviour\\MENU.asset",
+   "MonoBehaviour\\Forest1.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/MountainRoad.unity",
+  "lights": 4,
+  "point": 2,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 2,
+  "lighting": "4b8b8a53b94ecff4a8eaefeccea3d701",
+  "lighting_asset": "Scenes\\__RealScenes\\MountainRoad\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\MountainRoad2.asset",
+   "MonoBehaviour\\MountainRoad.asset",
+   "MonoBehaviour\\MENU.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/NewForest1.unity",
+  "lights": 59,
+  "point": 53,
+  "freeform": 4,
+  "sprite": 0,
+  "param": 0,
+  "glob": 2,
+  "lighting": "518b51d3bb8aa9c478cf5a80bad0caea",
+  "lighting_asset": "Scenes\\__RealScenes\\NewForest1\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\Forest1-2.asset",
+   "MonoBehaviour\\Forest1-3.asset",
+   "MonoBehaviour\\MENU.asset",
+   "MonoBehaviour\\Forest1-4.asset",
+   "MonoBehaviour\\Forest1.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/NewForest2.unity",
+  "lights": 6,
+  "point": 6,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 0,
+  "lighting": "775723cd958014045a323e9657520e8e",
+  "lighting_asset": "Scenes\\__RealScenes\\NewForest2\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\NightForest.asset",
+   "MonoBehaviour\\MENU.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/NewForest2Trial.unity",
+  "lights": 6,
+  "point": 6,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 0,
+  "lighting": "fc50c5f97d59c964cbd3ffeb46371ae8",
+  "lighting_asset": "Scenes\\__RealScenes\\NewForest2Trial\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\NightForest.asset",
+   "MonoBehaviour\\MENU.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/RoroQTE.unity",
+  "lights": 5,
+  "point": 0,
+  "freeform": 4,
+  "sprite": 0,
+  "param": 0,
+  "glob": 1,
+  "lighting": "1db7756ecc96e954f9516735e0275d14",
+  "lighting_asset": "LightingSettings\\BasementEntranceSettings.lighting",
+  "volumes": [
+   "MonoBehaviour\\AbandonedFactory.asset",
+   "MonoBehaviour\\MENU.asset",
+   "MonoBehaviour\\Roro2.asset",
+   "MonoBehaviour\\Roro.asset",
+   "MonoBehaviour\\Roro3.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/SenkaVillage.unity",
+  "lights": 17,
+  "point": 11,
+  "freeform": 3,
+  "sprite": 1,
+  "param": 0,
+  "glob": 2,
+  "lighting": "361a79146974cb44f8e93242dbdd06bb",
+  "lighting_asset": "Scenes\\__RealScenes\\SenkaVillage\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\VillagePostprocessWisp.asset",
+   "MonoBehaviour\\Basement.asset",
+   "MonoBehaviour\\VillagePostprocess3.asset",
+   "MonoBehaviour\\VillagePostprocess2.asset",
+   "MonoBehaviour\\MENU.asset",
+   "MonoBehaviour\\VillagePostprocess.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/SlumLeader.unity",
+  "lights": 5,
+  "point": 2,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 3,
+  "lighting": "1db7756ecc96e954f9516735e0275d14",
+  "lighting_asset": "LightingSettings\\BasementEntranceSettings.lighting",
+  "volumes": [
+   "MonoBehaviour\\SlumLeader.asset",
+   "MonoBehaviour\\MENU.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/SnakeGargoyle.unity",
+  "lights": 10,
+  "point": 6,
+  "freeform": 1,
+  "sprite": 0,
+  "param": 0,
+  "glob": 3,
+  "lighting": "81f7efdce1be24a4ea63616d175645d4",
+  "lighting_asset": "Scenes\\__RealScenes\\SnakeGargoyle\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\Monaka.asset",
+   "MonoBehaviour\\InSnakeGargoyle.asset",
+   "MonoBehaviour\\SnakeFight.asset",
+   "MonoBehaviour\\MENU.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/TitleMenu.unity",
+  "lights": 1,
+  "point": 0,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 1,
+  "lighting": "ca1eff0b90101ba469a0e72a99a053ad",
+  "lighting_asset": "Scenes\\__RealScenes\\TitleMenu\\TitleMenuSettings.lighting",
+  "volumes": [
+   "MonoBehaviour\\_PlanePPS.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/ToSenkaVillage.unity",
+  "lights": 21,
+  "point": 15,
+  "freeform": 4,
+  "sprite": 0,
+  "param": 0,
+  "glob": 2,
+  "lighting": "4c271c23f2d0ca248b867a6a5a5894d2",
+  "lighting_asset": "Scenes\\__RealScenes\\ToSenkaVillage\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\_PlanePPS.asset",
+   "MonoBehaviour\\ToSenka_0.asset",
+   "MonoBehaviour\\MENU.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/Village.unity",
+  "lights": 3,
+  "point": 0,
+  "freeform": 2,
+  "sprite": 0,
+  "param": 0,
+  "glob": 1,
+  "lighting": "3845dcdf1fb8cb949ac9bb0a1ed42b21",
+  "lighting_asset": "Scenes\\__RealScenes\\Village\\Settings.lighting.lighting",
+  "volumes": [
+   "MonoBehaviour\\VillageUnconscious.asset",
+   "MonoBehaviour\\MENU.asset",
+   "MonoBehaviour\\Village.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/Village2.unity",
+  "lights": 5,
+  "point": 3,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 2,
+  "lighting": "1db7756ecc96e954f9516735e0275d14",
+  "lighting_asset": "LightingSettings\\BasementEntranceSettings.lighting",
+  "volumes": [
+   "MonoBehaviour\\Basement.asset",
+   "MonoBehaviour\\Village2Fight.asset",
+   "MonoBehaviour\\MENU.asset",
+   "MonoBehaviour\\Forest1.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/Village2AlpsSister.unity",
+  "lights": 4,
+  "point": 2,
+  "freeform": 0,
+  "sprite": 0,
+  "param": 0,
+  "glob": 2,
+  "lighting": "1db7756ecc96e954f9516735e0275d14",
+  "lighting_asset": "LightingSettings\\BasementEntranceSettings.lighting",
+  "volumes": [
+   "MonoBehaviour\\Village2Fight.asset",
+   "MonoBehaviour\\Village2AlpsSisterRoom.asset",
+   "MonoBehaviour\\MENU.asset"
+  ]
+ },
+ {
+  "scene": "__RealScenes/Village3.unity",
+  "lights": 23,
+  "point": 7,
+  "freeform": 2,
+  "sprite": 0,
+  "param": 0,
+  "glob": 14,
+  "lighting": "1db7756ecc96e954f9516735e0275d14",
+  "lighting_asset": "LightingSettings\\BasementEntranceSettings.lighting",
+  "volumes": [
+   "MonoBehaviour\\Village3Gargoyle.asset",
+   "MonoBehaviour\\Basement.asset",
+   "MonoBehaviour\\Village2Fight.asset",
+   "MonoBehaviour\\Village2AlpsSisterRoom.asset",
+   "MonoBehaviour\\MENU.asset",
+   "MonoBehaviour\\Forest1.asset",
+   "MonoBehaviour\\Village3.asset"
+  ]
+ }
+]

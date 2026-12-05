@@ -1,0 +1,250 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1a7e5d90b3f4c2a8e6d1f4b7a9c0e23, type: 3}
+  m_Name: forest
+  m_EditorClassIdentifier: 
+  overrideGlobalLights: 1
+  globalIntensity: 0.85
+  globalColor: {r: 1.0, g: 1.0, b: 1.0, a: 1}
+  disableGlobalShadows: 1
+  lights:
+  - position: {x: -10, y: 8}
+    color: {r: 1.0, g: 0.9, b: 0.74, a: 1}
+    intensity: 1.36
+    radius: 88
+    innerRadius: 0.0
+    falloff: 0.05
+    blendStyle: 0
+    outerAngle: 360
+    innerAngle: 360
+    shadowsEnabled: 0
+    shadowIntensity: 0.0
+  - position: {x: 95, y: 9}
+    color: {r: 1.0, g: 0.88, b: 0.7, a: 1}
+    intensity: 1.23
+    radius: 84
+    innerRadius: 0.0
+    falloff: 0.06
+    blendStyle: 0
+    outerAngle: 360
+    innerAngle: 360
+    shadowsEnabled: 0
+    shadowIntensity: 0.0
+  - position: {x: 195, y: 8}
+    color: {r: 1.0, g: 0.84, b: 0.64, a: 1}
+    intensity: 1.28
+    radius: 84
+    innerRadius: 0.0
+    falloff: 0.06
+    blendStyle: 0
+    outerAngle: 360
+    innerAngle: 360
+    shadowsEnabled: 0
+    shadowIntensity: 0.0
+  - position: {x: 300, y: 7}
+    color: {r: 0.8, g: 0.9, b: 1.0, a: 1}
+    intensity: 1.06
+    radius: 80
+    innerRadius: 0.0
+    falloff: 0.08
+    blendStyle: 0
+    outerAngle: 360
+    innerAngle: 360
+    shadowsEnabled: 0
+    shadowIntensity: 0.0
+  - position: {x: 400, y: 6}
+    color: {r: 0.68, g: 0.84, b: 1.0, a: 1}
+    intensity: 0.94
+    radius: 80
+    innerRadius: 0.0
+    falloff: 0.1
+    blendStyle: 0
+    outerAngle: 360
+    innerAngle: 360
+    shadowsEnabled: 0
+    shadowIntensity: 0.0
+  - position: {x: 500, y: 5}
+    color: {r: 0.6, g: 0.8, b: 1.0, a: 1}
+    intensity: 0.85
+    radius: 82
+    innerRadius: 0.0
+    falloff: 0.12
+    blendStyle: 0
+    outerAngle: 360
+    innerAngle: 360
+    shadowsEnabled: 0
+    shadowIntensity: 0.0
+  - position: {x: 600, y: 5}
+    color: {r: 0.6, g: 0.8, b: 1.0, a: 1}
+    intensity: 0.94
+    radius: 82
+    innerRadius: 0.0
+    falloff: 0.12
+    blendStyle: 0
+    outerAngle: 360
+    innerAngle: 360
+    shadowsEnabled: 0
+    shadowIntensity: 0.0
+  - position: {x: 690, y: 7}
+    color: {r: 0.74, g: 0.88, b: 1.0, a: 1}
+    intensity: 1.06
+    radius: 80
+    innerRadius: 0.0
+    falloff: 0.08
+    blendStyle: 0
+    outerAngle: 360
+    innerAngle: 360
+    shadowsEnabled: 0
+    shadowIntensity: 0.0
+  - position: {x: 780, y: 8}
+    color: {r: 1.0, g: 0.88, b: 0.72, a: 1}
+    intensity: 1.19
+    radius: 84
+    innerRadius: 0.0
+    falloff: 0.06
+    blendStyle: 0
+    outerAngle: 360
+    innerAngle: 360
+    shadowsEnabled: 0
+    shadowIntensity: 0.0
+  - position: {x: 860, y: 8}
+    color: {r: 1.0, g: 0.86, b: 0.68, a: 1}
+    intensity: 1.19
+    radius: 84
+    innerRadius: 0.0
+    falloff: 0.06
+    blendStyle: 0
+    outerAngle: 360
+    innerAngle: 360
+    shadowsEnabled: 0
+    shadowIntensity: 0.0
+  - position: {x: 930, y: 9}
+    color: {r: 1.0, g: 0.82, b: 0.6, a: 1}
+    intensity: 1.23
+    radius: 86
+    innerRadius: 0.0
+    falloff: 0.06
+    blendStyle: 0
+    outerAngle: 360
+    innerAngle: 360
+    shadowsEnabled: 0
+    shadowIntensity: 0.0
+  - position: {x: 1010, y: 11}
+    color: {r: 1.0, g: 0.78, b: 0.44, a: 1}
+    intensity: 1.15
+    radius: 82
+    innerRadius: 0.0
+    falloff: 0.08
+    blendStyle: 0
+    outerAngle: 360
+    innerAngle: 360
+    shadowsEnabled: 0
+    shadowIntensity: 0.0
+  - position: {x: 1100, y: 11}
+    color: {r: 1.0, g: 0.78, b: 0.44, a: 1}
+    intensity: 1.06
+    radius: 82
+    innerRadius: 0.0
+    falloff: 0.08
+    blendStyle: 0
+    outerAngle: 360
+    innerAngle: 360
+    shadowsEnabled: 0
+    shadowIntensity: 0.0
+  - position: {x: 384.1, y: 4.0}
+    color: {r: 0.45, g: 1.0, b: 0.75, a: 1}
+    intensity: 0.28
+    radius: 7
+    innerRadius: 0.0
+    falloff: 0.5
+    blendStyle: 1
+    outerAngle: 360
+    innerAngle: 360
+    shadowsEnabled: 0
+    shadowIntensity: 0.0
+  - position: {x: 444.5, y: 6.5}
+    color: {r: 0.45, g: 1.0, b: 0.75, a: 1}
+    intensity: 0.28
+    radius: 7
+    innerRadius: 0.0
+    falloff: 0.5
+    blendStyle: 1
+    outerAngle: 360
+    innerAngle: 360
+    shadowsEnabled: 0
+    shadowIntensity: 0.0
+  - position: {x: 574.1, y: 5.5}
+    color: {r: 0.45, g: 1.0, b: 0.75, a: 1}
+    intensity: 0.28
+    radius: 7
+    innerRadius: 0.0
+    falloff: 0.5
+    blendStyle: 1
+    outerAngle: 360
+    innerAngle: 360
+    shadowsEnabled: 0
+    shadowIntensity: 0.0
+  - position: {x: 677.2, y: 1.5}
+    color: {r: 0.45, g: 1.0, b: 0.75, a: 1}
+    intensity: 0.24
+    radius: 7
+    innerRadius: 0.0
+    falloff: 0.5
+    blendStyle: 1
+    outerAngle: 360
+    innerAngle: 360
+    shadowsEnabled: 0
+    shadowIntensity: 0.0
+  - position: {x: 844.1, y: 2.5}
+    color: {r: 0.45, g: 1.0, b: 0.75, a: 1}
+    intensity: 0.24
+    radius: 7
+    innerRadius: 0.0
+    falloff: 0.5
+    blendStyle: 1
+    outerAngle: 360
+    innerAngle: 360
+    shadowsEnabled: 0
+    shadowIntensity: 0.0
+  - position: {x: 908.6, y: 2.0}
+    color: {r: 0.45, g: 1.0, b: 0.75, a: 1}
+    intensity: 0.24
+    radius: 7
+    innerRadius: 0.0
+    falloff: 0.5
+    blendStyle: 1
+    outerAngle: 360
+    innerAngle: 360
+    shadowsEnabled: 0
+    shadowIntensity: 0.0
+  - position: {x: 968.6, y: 14.0}
+    color: {r: 1.0, g: 0.8, b: 0.45, a: 1}
+    intensity: 0.45
+    radius: 26
+    innerRadius: 0.0
+    falloff: 0.5
+    blendStyle: 1
+    outerAngle: 360
+    innerAngle: 360
+    shadowsEnabled: 0
+    shadowIntensity: 0.0
+  - position: {x: 30.6, y: 8.0}
+    color: {r: 0.8, g: 0.9, b: 1.0, a: 1}
+    intensity: 0.18
+    radius: 16
+    innerRadius: 0.0
+    falloff: 0.5
+    blendStyle: 1
+    outerAngle: 360
+    innerAngle: 360
+    shadowsEnabled: 0
+    shadowIntensity: 0.0
